@@ -1,9 +1,9 @@
-# 暗盘 · 网页原型
+# 丝路博弈 · 网页原型
 
 按设计文档实现的单文件网页游戏原型。纯 HTML/CSS/JS，无 WebGL、无游戏引擎、无外部依赖。
 
-- 在线试玩：<https://x-2w.github.io/darkpool-game/>
-- 源码仓库：<https://github.com/X-2w/darkpool-game>
+- 在线试玩：<https://x-2w.github.io/silkroad-game/>
+- 源码仓库：<https://github.com/X-2w/silkroad-game>
 
 ## 直接开始
 
@@ -29,8 +29,8 @@
 
 ## 在线地址与重新部署
 
-- 仓库：<https://github.com/X-2w/darkpool-game>
-- 在线试玩：<https://x-2w.github.io/darkpool-game/>
+- 仓库：<https://github.com/X-2w/silkroad-game>
+- 在线试玩：<https://x-2w.github.io/silkroad-game/>
 
 仓库已启用 GitHub Pages（`main` 分支根目录）。以后向 `main` 推送，Pages 会自动重新构建。多窗口联机在同一浏览器里可直接用。
 
@@ -62,10 +62,10 @@
 浏览器控制台可用：
 
 ```js
-__darkpool.selfTest()      // 25 条规则断言
-__darkpool.simulate(4)     // 4 个 AI 快进一整局，返回最终排名
-__darkpool.quick()         // 直接开一局 1 真人 + 3 AI
-__darkpool.state           // 当前游戏状态
+__silkroad.selfTest()      // 25 条规则断言
+__silkroad.simulate(4)     // 4 个 AI 快进一整局，返回最终排名
+__silkroad.quick()         // 直接开一局 1 真人 + 3 AI
+__silkroad.state           // 当前游戏状态
 ```
 
 ## 文件
