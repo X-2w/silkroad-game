@@ -94,8 +94,10 @@
 
   /* ---------- 游戏框架 ---------- */
   .shell{display:flex;flex-direction:column;min-height:100vh}
-  .top{position:sticky;top:0;z-index:30;display:flex;align-items:center;justify-content:space-between;gap:10px;
+  .top{position:sticky;top:0;z-index:30;display:flex;flex-direction:column;gap:8px;
     padding:10px 14px;background:rgba(11,14,19,.94);border-bottom:1px solid #202834;backdrop-filter:blur(10px)}
+  .toprow{display:flex;align-items:center;justify-content:space-between;gap:8px;min-width:0}
+  .top-actions{display:flex;gap:5px;flex-wrap:wrap;justify-content:flex-end;flex:none}
   .brand{display:flex;align-items:center;gap:9px;min-width:0}
   .logo{width:32px;height:32px;border-radius:9px;background:linear-gradient(145deg,#e3b155,#8a6220);
     color:#1a1206;display:grid;place-items:center;font-weight:800;font-size:17px;flex:none}
@@ -108,7 +110,7 @@
   .dot{width:7px;height:7px;border-radius:50%;flex:none}
   .dot.silk{background:var(--silk)} .dot.spice{background:var(--spice)}
 
-  .players{display:grid;grid-template-columns:1fr 1fr;gap:7px;padding:10px 12px}
+  .players{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:8px 10px;align-content:start}
   .pcard{background:#131922;border:1px solid #222b38;border-radius:12px;padding:8px;display:flex;gap:8px;min-width:0;transition:border-color .15s}
   .pcard.self{border-color:var(--gold);box-shadow:0 0 0 1px rgba(217,164,65,.25)}
   .pcard.current{border-color:#5f87a8}
@@ -195,7 +197,7 @@
   /* ---------- 横屏 ---------- */
   @media (orientation:landscape) and (min-width:780px){
     body.game{overflow:hidden}
-    body.game .shell{display:grid;grid-template-columns:320px minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);height:100vh;height:100dvh}
+    body.game .shell{display:grid;grid-template-columns:320px minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);height:100vh;height:100dvh;max-width:1200px;margin:0 auto;width:100%}
     body.game .top{grid-column:1;grid-row:1;flex-direction:column;align-items:stretch;position:static;border-right:1px solid #202834;border-bottom:none}
     body.game .prices{justify-content:flex-start}
     body.game .players{grid-column:1;grid-row:2;grid-template-columns:1fr;overflow:auto;border-right:1px solid #202834;align-content:start;padding-bottom:24px}
@@ -206,11 +208,79 @@
     .players{grid-template-columns:1fr}
     .hero h1{font-size:32px}
   }
+
+  /* ---------- 实时市价看板 ---------- */
+  .priceboard{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+  .ptile{display:flex;align-items:center;justify-content:space-between;gap:6px;
+    background:linear-gradient(180deg,#1a2230,#121821);border:1px solid #2a3546;border-radius:12px;
+    padding:8px 10px;min-width:0}
+  .ptile .pl{font-size:11px;color:var(--muted);display:flex;align-items:center;gap:5px}
+  .ptile .pv{font-size:22px;font-weight:800;color:var(--gold-soft);font-variant-numeric:tabular-nums;line-height:1.1}
+  .ptile .pu{font-size:10px;color:var(--muted);margin-left:2px}
+  .ptile.silk{border-color:#3a3150}
+  .ptile.spice{border-color:#4a3226}
+  .ptile.flash{animation:priceFlash .85s ease}
+  @keyframes priceFlash{0%{box-shadow:0 0 0 0 rgba(217,164,65,.55)}100%{box-shadow:0 0 0 10px rgba(217,164,65,0)}}
+  .top-actions .btn{padding:6px 8px;min-height:32px;font-size:12px}
+
+  /* ---------- 暂停 ---------- */
+  .paused-card{text-align:center;padding:28px 16px}
+  .paused-card h2{font-size:28px;margin:6px 0}
+  .paused-card .btn{margin-top:14px}
+
+  /* ---------- 事件故事 ---------- */
+  .story{font-size:15px;line-height:1.85;color:#ded8ca;background:#121821;border-left:3px solid var(--gold);
+    border-radius:0 12px 12px 0;padding:14px 16px;margin:12px 0}
+  .story .scene{font-size:11px;letter-spacing:.14em;color:var(--muted);display:block;margin-bottom:6px}
+
+  /* ---------- 首次开场 ---------- */
+  .welcome{position:fixed;inset:0;z-index:200;background:rgba(5,8,12,.8);display:grid;place-items:center;padding:18px}
+  .welcome[hidden]{display:none}
+  .welcome .card{max-width:560px;background:var(--panel);border:1px solid #334052;border-radius:18px;padding:24px;box-shadow:0 20px 60px rgba(0,0,0,.55)}
+  .welcome h2{font-size:26px;margin:6px 0 10px}
+  .welcome p{font-size:15px;line-height:1.85;color:#d8d3c7}
+  .welcome .btn-row{margin-top:18px}
+  .welcome .skip{border:0;background:none;color:var(--muted);font-size:12px;cursor:pointer;text-decoration:underline;padding:8px}
+
+  /* ---------- 声音 ---------- */
+  .audio-fab{position:fixed;top:10px;right:10px;z-index:90;border:1px solid #3a4556;background:rgba(18,24,33,.94);
+    color:var(--muted);border-radius:999px;padding:6px 11px;font-size:11px;font-weight:700;cursor:pointer}
+  body.game .audio-fab{display:none}
+
+  /* ---------- 跨设备联机 ---------- */
+  .rtc{background:#101720;border:1px dashed #334052;border-radius:12px;padding:10px 12px;margin-top:12px}
+  .rtc summary{cursor:pointer;font-size:13px;color:var(--gold-soft);font-weight:700}
+  .rtc .code{width:100%;height:110px;resize:vertical;background:#0b1017;border:1px solid #2a3442;border-radius:8px;
+    color:#c9d3e0;font:11px/1.4 ui-monospace,Consolas,monospace;padding:8px;word-break:break-all}
+  .rtc .field{margin:10px 0}
+  .rtc .note{font-size:11px}
+  .room-copy{display:flex;align-items:center;gap:8px}
+  .room-copy .room-code{flex:1;min-width:0}
+  .room-copy .btn{flex:none}
+
+  @media (max-width:520px){
+    .ptile{padding:7px 8px}
+    .ptile .pv{font-size:19px}
+    .top-actions .btn{font-size:11px;padding:6px 7px}
+    .story{font-size:14px;padding:12px}
+  }
 </style>
 </head>
 <body>
 <div id="app"></div>
 <div id="toast" hidden></div>
+<button id="audioFab" class="audio-fab" type="button" aria-pressed="false">声音：开</button>
+<div id="welcome" class="welcome" hidden>
+  <div class="card">
+    <div class="eyebrow">第一次来</div>
+    <h2>你是丝路上的商人</h2>
+    <p>你是丝绸之路上的一个商人，和其他商人同场竞技。6 回合，每回合先打一个大事件（猜别人会怎么做），再进市场买卖货、借钱、决斗。最后按市价把货折成金币，财富最高者获胜。记住：选择是秘密的，别人看不到你选了什么——你只能从钱货的变化里，猜出别人干了什么。</p>
+    <div class="btn-row">
+      <button class="btn primary" id="welcomeStart">开始</button>
+      <button class="skip" id="welcomeSkip">跳过</button>
+    </div>
+  </div>
+</div>
 <noscript><p style="padding:24px">这个游戏需要启用 JavaScript。</p></noscript>
 <script>
 'use strict';
@@ -285,6 +355,133 @@ const EVENT_DEFS = {
 };
 const EVENT_ORDER = ['trust', 'split', 'bertrand', 'nash', 'minority', 'auction'];
 const PLAYER_COLORS = ['#d9a441', '#7fb3d5', '#c98bdb', '#7ecb8f', '#e08d8d'];
+
+/* ---------- 大事件背景故事（只在事件开始前展示） ---------- */
+const EVENT_STORIES = {
+  trust: '沙漠深处发现了一条新商路，谁先打通，谁就先赚钱。商队决定：每人出 2 匹丝绸凑路费，打通后收益按人头平分。出的人多，路就通了，每个人分到的比出的还多；出的人少，路打不通，出的丝绸就打了水漂。你出，还是不出？',
+  split: '商队在沙漠里挖到了一箱金币，整整 10 枚。2 号玩家负责分——他说怎么分，就怎么分。但分得太黑，大伙儿可以联手否决，到时候谁也别想拿。你是提议人，你敢分多少？',
+  bertrand: '集市上来了一批香料客商，10 个顾客，只买最便宜的那家。你定 8 金，隔壁定 7 金，顾客全跑他那去了。你定 5 金（成本价），一个子儿不赚；定 4 金，还得倒贴。你敢定多少？',
+  nash: '桌上摆着 30 枚金币，谁要多少，自己写个数。所有人要的加起来不超过 30，每人按自己要的拿；加起来超过 30，桌子一掀，谁也别拿。你要多少？',
+  minority: '集市上，丝绸和香料只能囤一种。囤的人少的那种就是冷门货——冷门货稀缺，涨价；热门货人人都在囤，跌价。你猜，大多数人会囤哪种？你囤另一边，就赢了。',
+  auction: '集市中央，一批上好的丝绸（10 匹）拿出来拍卖。出价最高的人拿走丝绸，但只付第二高的价。你出多少？出高了，赢了也付得多；出低了，丝绸归别人。'
+};
+
+/* ---------- 音频（Web Audio 程序生成，无外部文件） ---------- */
+const AudioFX = (() => {
+  let ctx = null, master = null, musicGain = null, sfxGain = null;
+  let musicOn = false, muted = false, timer = null, nextTime = 0, step = 0;
+  try { muted = localStorage.getItem('silkroad_muted') === '1'; } catch(e){}
+  const SCALE = [62, 65, 67, 69, 72]; // D 小调五声：D F G A C
+  const MELODY = [0,null,2,1, 3,null,2,0, 4,3,2,null, 1,2,0,null, 2,3,4,3, 2,1,0,null, 1,2,3,2, 0,null,null,null];
+
+  function ensure(){
+    if(ctx) return true;
+    try{
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if(!AC) return false;
+      ctx = new AC();
+      master = ctx.createGain(); master.gain.value = 0.9; master.connect(ctx.destination);
+      const lp = ctx.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 3200; lp.connect(master);
+      musicGain = ctx.createGain(); musicGain.gain.value = 0.16; musicGain.connect(lp);
+      sfxGain = ctx.createGain(); sfxGain.gain.value = 0.5; sfxGain.connect(master);
+      return true;
+    }catch(e){ return false; }
+  }
+  function midi(n){ return 440 * Math.pow(2, (n - 69) / 12); }
+  function pluck(t, freq, dur, gain, type){
+    const o = ctx.createOscillator(); const g = ctx.createGain();
+    o.type = type || 'triangle'; o.frequency.value = freq;
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.exponentialRampToValueAtTime(gain, t + 0.012);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    o.connect(g); g.connect(musicGain);
+    o.start(t); o.stop(t + dur + 0.05);
+  }
+  function drum(t, gain){
+    const o = ctx.createOscillator(); const g = ctx.createGain();
+    o.type = 'sine'; o.frequency.setValueAtTime(110, t);
+    o.frequency.exponentialRampToValueAtTime(55, t + 0.12);
+    g.gain.setValueAtTime(gain, t);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + 0.16);
+    o.connect(g); g.connect(musicGain); o.start(t); o.stop(t + 0.2);
+  }
+  function schedule(){
+    if(!ctx || !musicOn || muted) return;
+    const stepDur = 60 / 84 / 2;
+    while(nextTime < ctx.currentTime + 0.25){
+      const i = step % 32;
+      if(i % 8 === 0) drum(nextTime, i === 0 ? 0.09 : 0.06);
+      if(i % 8 === 4) drum(nextTime, 0.04);
+      const m = MELODY[i];
+      if(m !== null && m !== undefined){
+        const n = SCALE[m % SCALE.length];
+        pluck(nextTime, midi(n), 0.42, 0.07, 'triangle');
+        if(i % 4 === 0) pluck(nextTime, midi(n - 12), 0.6, 0.035, 'sine');
+      }
+      if(i === 0 || i === 16) pluck(nextTime, midi(38), 2.2, 0.045, 'sine');
+      nextTime += stepDur;
+      step++;
+    }
+  }
+  function startMusic(){
+    if(!ensure()) return;
+    if(ctx.state === 'suspended'){ ctx.resume().catch(()=>{}); }
+    if(musicOn) return;
+    musicOn = true;
+    nextTime = ctx.currentTime + 0.08;
+    step = 0;
+    if(timer) clearInterval(timer);
+    timer = setInterval(schedule, 120);
+    schedule();
+  }
+  function stopMusic(){
+    musicOn = false;
+    if(timer){ clearInterval(timer); timer = null; }
+  }
+  function unlock(){
+    if(!ensure()) return;
+    if(ctx.state === 'suspended'){ ctx.resume().catch(()=>{}); }
+    if(!muted) startMusic();
+  }
+  function setMuted(v){
+    muted = !!v;
+    try{ localStorage.setItem('silkroad_muted', muted ? '1' : '0'); }catch(e){}
+    if(muted) stopMusic();
+    else { if(ensure()) startMusic(); }
+    syncAudioUI();
+  }
+  function isMuted(){ return muted; }
+  function beep(freqs, dur, gap, gain, type){
+    dur = dur || 0.12; gap = gap || 0.03; gain = gain || 0.09;
+    if(muted || !ensure()) return;
+    if(ctx.state === 'suspended'){ ctx.resume().catch(()=>{}); }
+    let t = ctx.currentTime + 0.01;
+    freqs.forEach(f => {
+      const o = ctx.createOscillator(); const g = ctx.createGain();
+      o.type = type || 'sine'; o.frequency.value = f;
+      g.gain.setValueAtTime(0.0001, t);
+      g.gain.exponentialRampToValueAtTime(gain, t + 0.015);
+      g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+      o.connect(g); g.connect(sfxGain); o.start(t); o.stop(t + dur + 0.02);
+      t += dur + gap;
+    });
+  }
+  return {
+    unlock, setMuted, isMuted, startMusic,
+    trade(){ beep([880, 1174.7], 0.09, 0.02, 0.07, 'triangle'); },
+    eventResult(){ beep([587.3, 880], 0.18, 0.04, 0.07, 'sine'); },
+    duelResult(){ beep([220, 174.6], 0.16, 0.03, 0.08, 'triangle'); },
+    victory(){ beep([293.7, 349.2, 440, 587.3], 0.16, 0.04, 0.08, 'triangle'); }
+  };
+})();
+function syncAudioUI(){
+  const el = document.getElementById('audioFab');
+  if(el){
+    el.textContent = AudioFX.isMuted() ? '声音：关' : '声音：开';
+    el.setAttribute('aria-pressed', AudioFX.isMuted() ? 'true' : 'false');
+  }
+}
+function audioLabel(){ return AudioFX.isMuted() ? '声音：关' : '声音：开'; }
 
 /* ---------- 全局状态 ---------- */
 let G = null;
@@ -393,7 +590,7 @@ function startRound(){
   G.duel = null;
   G.market = null;
   G.phase = 'eventIntro';
-  G.phaseEndsAt = NOW() + 8000;
+  G.phaseEndsAt = NOW() + 20000;
   commit();
 }
 
@@ -586,6 +783,11 @@ function applyModel(ev){
   return effects;
 }
 
+function cue(type){
+  if(!G) return;
+  G.cue = { id: ((G.cue && G.cue.id) || 0) + 1, type };
+}
+
 function resolveBigEvent(){
   const ev = G.ev;
   if(!ev) return;
@@ -596,6 +798,7 @@ function resolveBigEvent(){
   G.ev.choices = {};
   G.ev.submittedAt = {};
   G.ev.proposal = null;
+  cue('event');
   G.phase = 'eventReveal';
   G.phaseEndsAt = NOW() + 4500;
   commit();
@@ -694,6 +897,7 @@ function gameOver(){
   }));
   G.phase = 'gameOver';
   G.phaseEndsAt = 0;
+  cue('victory');
   commit();
 }
 
@@ -795,6 +999,7 @@ function resolveDuel(){
   fillDefaults(d);
   const effects = applyModel(d);
   if(G.market) G.market.pendingEffects.push.apply(G.market.pendingEffects, effects);
+  cue('duel');
   G.duel = null;
   resumeMarketTurn();
   commit();
@@ -867,6 +1072,7 @@ function applyAction(playerId, action, cid){
     if(!p || !cid || !p.clientId) return;
     if(p.clientId !== cid) return;
   }
+  if(G.paused && ['eventChoice','duelChoice','duelRespond','buy','sell','borrow','duelStart','endTurn'].includes(action.type)) return;
 
   switch(action.type){
     case 'eventChoice': {
@@ -992,7 +1198,7 @@ function actEndTurn(pid){
 
 function dispatch(pid, action){
   if(ROLE === 'client'){
-    if(channel) channel.postMessage({ type: 'act', clientId, playerId: pid, action });
+    clientSend({ type: 'act', clientId, playerId: pid, action });
     return;
   }
   if(!isHost()) return;
@@ -1005,6 +1211,7 @@ function dispatch(pid, action){
 function hostTick(){
   if(!isHost() || !G) return;
   if(G.phase === 'lobby' || G.phase === 'gameOver') return;
+  if(G.paused) return;
   const t = NOW();
 
   if(G.phase === 'eventIntro' && t >= G.phaseEndsAt){ beginEventChoice(); return; }
@@ -1068,6 +1275,7 @@ function render(){
   document.body.classList.remove('game');
   if(UI.screen === 'hotseat') return renderHotseatSetup();
   if(UI.screen === 'net') return renderNetSetup();
+  if(UI.screen === 'rtcWait') return renderRtcWait();
   if(UI.screen === 'waiting') return renderWaiting();
   if(UI.screen === 'no-host') return renderNoHost();
   if(UI.screen === 'denied') return renderDenied();
@@ -1078,15 +1286,13 @@ function renderHome(){
   $app.innerHTML = `
   <div class="home">
     <div class="hero">
-      <span class="hero-badge">本地多人 · 社交博弈原型</span>
+      <span class="hero-badge">局域网多人 · 社交博弈原型</span>
       <h1>丝路博弈</h1>
       <p class="lead">6 回合，每回合一个大事件 + 一个市场阶段。大事件秘密选择，市场轮流买卖、借钱、决斗；最后按市价把货折成金币，财富最高者获胜。</p>
       <div class="home-actions">
-        <button class="btn primary big" data-act="quick">快速开始（你 + 3 AI）</button>
-        <button class="btn" data-act="gotoHotseat">单机热座（3–5 人）</button>
-        <button class="btn" data-act="gotoNet">多窗口联机（同一浏览器）</button>
+        <button class="btn primary big" data-act="gotoNet">开房间</button>
       </div>
-      <p class="hero-note">完全离线可用。多窗口联机需要所有窗口在同一浏览器、同一房间码；跨设备局域网联机暂未开放。</p>
+      <p class="hero-note">开房间后把房间号发给同一局域网的朋友；同一浏览器的多个标签页也能加入。跨设备使用 WebRTC，交换一次邀请码即可，无需服务器。</p>
     </div>
     <div class="home-grid">
       <section class="panel">
@@ -1149,28 +1355,58 @@ function renderHotseatSetup(){
 }
 
 function renderNetSetup(){
-  const lastRoom = UI.netRoom || store('silkroad_room') || 'SILK';
   const lastName = store('silkroad_name') || '';
+  const prefRoom = UI.netRoom || '';
   $app.innerHTML = `
   <div class="form">
     <div class="panel">
-      <div class="eyebrow">多窗口联机</div>
-      <h2 style="font-size:26px;margin:4px 0 6px">同一浏览器的多个窗口</h2>
-      <p class="note">第一个窗口点“创建房间”，其他窗口用同一房间码“加入房间”。每个窗口控制一名玩家。房主窗口请保持在前台。</p>
+      <div class="eyebrow">开房间 / 加入</div>
+      <h2 style="font-size:26px;margin:4px 0 6px">和同一局域网的朋友开一局</h2>
+      <p class="note">房间号留空 = 创建新房间；填写朋友的房间号 = 加入同一浏览器的房间。每个窗口/标签页控制一名玩家。</p>
       <div class="field">
         <label>你的名字</label>
         <input id="netName" maxlength="12" placeholder="玩家" value="${esc(lastName)}">
       </div>
       <div class="field">
-        <label>房间码</label>
-        <input id="netRoom" maxlength="20" value="${esc(lastRoom)}">
+        <label>房间号（留空 = 创建新房间）</label>
+        <input id="netRoom" maxlength="8" placeholder="例如 7K2M" value="${esc(prefRoom)}">
       </div>
       <div class="btn-row">
-        <button class="btn primary" data-act="netCreate">创建房间</button>
-        <button class="btn" data-act="netJoin">加入房间</button>
+        <button class="btn primary" data-act="netEnter">进入</button>
         <button class="btn ghost" data-act="home">返回</button>
       </div>
-      <p class="note">直接双击打开文件时，有些浏览器会限制跨窗口通信；如果创建失败，请改用 GitHub Pages 或本地服务器，或先玩单机热座。</p>
+      <p class="note">同一浏览器的多个标签页用房间号自动加入。不同设备之间用 WebRTC：房主在房间里生成邀请码，你粘贴到下面，生成回应码发回给房主。</p>
+    </div>
+    <details class="rtc">
+      <summary>跨设备加入（WebRTC，无需服务器）</summary>
+      <div class="field">
+        <label>房主发来的邀请码</label>
+        <textarea id="rtcInviteInput" class="code" placeholder="SILK1....">${esc(UI.rtcInviteInput || '')}</textarea>
+      </div>
+      <div class="btn-row">
+        <button class="btn primary" data-act="rtcMakeAnswer">生成回应码</button>
+        <button class="btn ghost" data-act="rtcManualReset">清空</button>
+      </div>
+      <p class="note">浏览器之间没有服务器时，WebRTC 必须先交换一次邀请码和回应码。房间号仍用于同一浏览器自动加入。</p>
+    </details>
+  </div>`;
+}
+
+function renderRtcWait(){
+  $app.innerHTML = `
+  <div class="form">
+    <div class="panel">
+      <div class="eyebrow">跨设备联机</div>
+      <h2 style="font-size:24px;margin:8px 0">把回应码发给房主</h2>
+      <p class="note">复制下面这段回应码，发给房主；房主粘贴并点“完成连接”后，你会自动进入房间。</p>
+      <div class="field">
+        <textarea class="code" readonly>${esc(UI.rtcReply || '')}</textarea>
+      </div>
+      <div class="btn-row">
+        <button class="btn primary" data-act="copyRtcReply">复制回应码</button>
+        <button class="btn ghost" data-act="home">取消</button>
+      </div>
+      <p class="note">等待房主完成连接…（如果房主一直没收到，请确认你发的是完整的一段回应码）</p>
     </div>
   </div>`;
 }
@@ -1179,9 +1415,9 @@ function renderWaiting(){
   $app.innerHTML = `
   <div class="form">
     <div class="panel" style="text-align:center">
-      <div class="eyebrow">多窗口联机</div>
+      <div class="eyebrow">联机</div>
       <h2 style="font-size:24px;margin:8px 0">正在加入房间…</h2>
-      <p class="note">如果一直停在这里，请确认另一个窗口已经创建了同一房间码的房间。</p>
+      <p class="note">如果一直停在这里，请确认房主已经创建了同一房间号；跨设备请改用邀请码。</p>
       <div class="btn-row" style="justify-content:center">
         <button class="btn" data-act="home">返回</button>
       </div>
@@ -1193,11 +1429,11 @@ function renderNoHost(){
   $app.innerHTML = `
   <div class="form">
     <div class="panel">
-      <div class="eyebrow">多窗口联机</div>
-      <h2 style="font-size:24px;margin:8px 0">没有找到房间</h2>
-      <p class="note">请先在另一个窗口创建房间，再回来加入；或者检查房间码是否一致。</p>
+      <div class="eyebrow">联机</div>
+      <h2 style="font-size:24px;margin:8px 0">没有找到同一浏览器的房间</h2>
+      <p class="note">如果房主在另一台设备，请回到上一步，把房主发来的邀请码粘贴到“跨设备加入”。</p>
       <div class="btn-row">
-        <button class="btn primary" data-act="gotoNet">重试</button>
+        <button class="btn primary" data-act="gotoNet">重新输入</button>
         <button class="btn ghost" data-act="home">返回</button>
       </div>
     </div>
@@ -1208,7 +1444,7 @@ function renderDenied(){
   $app.innerHTML = `
   <div class="form">
     <div class="panel">
-      <div class="eyebrow">多窗口联机</div>
+      <div class="eyebrow">联机</div>
       <h2 style="font-size:24px;margin:8px 0">无法加入</h2>
       <p class="note">游戏已经开始，或房间已满。请让房主重新开一局。</p>
       <div class="btn-row">
@@ -1220,6 +1456,7 @@ function renderDenied(){
 
 function renderLobby(){
   const host = ROLE === 'host';
+  const hasAI = G.players.some(p => p.isAI);
   const list = G.players.map(p => {
     const self = p.clientId === clientId;
     return `<div class="lrow">
@@ -1227,8 +1464,7 @@ function renderLobby(){
       <div class="nm">${esc(p.name)}</div>
       ${self ? '<span class="tag">你</span>' : ''}
       ${p.isAI ? '<span class="ai">AI</span>' : ''}
-      ${host && !self && !p.isAI ? `<button class="btn sm ghost" data-act="removePlayer" data-id="${p.id}">移除</button>` : ''}
-      ${host && p.isAI ? `<button class="btn sm ghost" data-act="removePlayer" data-id="${p.id}">移除</button>` : ''}
+      ${host && !self ? `<button class="btn sm ghost" data-act="removePlayer" data-id="${p.id}">移除</button>` : ''}
     </div>`;
   }).join('');
 
@@ -1236,17 +1472,43 @@ function renderLobby(){
   <div class="lobby">
     <div class="panel">
       <div class="eyebrow">房间</div>
-      <div class="room-code">${esc(G.room || '')}</div>
-      <p class="note">在另一个窗口输入同一房间码加入。当前 ${G.players.length} / 5 人，至少 3 人才能开始。</p>
+      <div class="room-copy">
+        <div class="room-code">${esc(G.room || '')}</div>
+        <button class="btn sm" data-act="copyRoom">复制房间号</button>
+      </div>
+      <p class="note">同一浏览器/同一设备的朋友输入房间号加入；不同设备请用下面的邀请码。当前 ${G.players.length} / 5 人，至少 3 人才能开始。</p>
       <h3 style="margin-top:18px">玩家</h3>
       <div class="lobby-list">${list}</div>
       ${host ? `
         <div class="btn-row">
-          <button class="btn" data-act="addAI" ${G.players.length >= 5 ? 'disabled' : ''}>添加 AI</button>
+          <button class="btn" data-act="addAI" ${hasAI || G.players.length >= 5 ? 'disabled' : ''}>${hasAI ? '已有 AI（最多 1 个）' : '添加 AI'}</button>
           <button class="btn primary" data-act="startGameBtn" ${G.players.length < 3 ? 'disabled' : ''}>开始游戏</button>
         </div>
         <p class="note">房主窗口请保持在前台并不要关闭，否则游戏会停住。其他窗口只能等待房主开始。</p>
+        <details class="rtc" ${UI.rtcInvite || UI.rtcWaiting ? 'open' : ''}>
+          <summary>邀请跨设备玩家（WebRTC，无需服务器）</summary>
+          <div class="btn-row">
+            <button class="btn sm" data-act="rtcInvite" ${UI.rtcBusy ? 'disabled' : ''}>${UI.rtcBusy ? '正在生成…' : '生成邀请码'}</button>
+          </div>
+          ${UI.rtcInvite ? `
+            <div class="field">
+              <label>邀请码（发给对方）</label>
+              <textarea class="code" readonly>${esc(UI.rtcInvite)}</textarea>
+            </div>
+            <div class="btn-row"><button class="btn sm" data-act="copyRtcInvite">复制邀请码</button></div>
+            <div class="field">
+              <label>对方发回的回应码</label>
+              <textarea id="rtcReply" class="code" placeholder="粘贴回应码"></textarea>
+            </div>
+            <div class="btn-row"><button class="btn sm primary" data-act="rtcApplyReply">完成连接</button></div>
+          ` : ''}
+          ${UI.rtcWaiting ? '<p class="note">回应码已应用，等待对方连接…</p>' : ''}
+          <p class="note">每次邀请只能连接一位玩家；连上后可以再生成新的邀请码。浏览器没有服务器时，WebRTC 需要交换邀请码和回应码。</p>
+        </details>
       ` : `<p class="note">等待房主开始游戏…</p>`}
+      <div class="btn-row">
+        <button class="btn ghost" data-act="exitRoom">${host ? '解散房间并退出' : '退出房间'}</button>
+      </div>
     </div>
   </div>`;
 }
@@ -1297,20 +1559,37 @@ function renderGame(){
     active: G.mode === 'hotseat' && secretId === p.id,
     cur: G.mode === 'hotseat' ? (curId === p.id) : false
   })).join('');
+  const lastP = UI.lastPrices || {};
+  const flashSilk = lastP.silk !== undefined && lastP.silk !== G.prices.silk;
+  const flashSpice = lastP.spice !== undefined && lastP.spice !== G.prices.spice;
+  const canPause = G.phase !== 'gameOver';
 
   $app.innerHTML = `
   <div class="shell">
     <header class="top">
-      <div class="brand">
-        <div class="logo">丝</div>
-        <div>
-          <h1>丝路博弈</h1>
-          <p class="sub">第 ${G.round}/6 回合 · ${phaseLabel()}</p>
+      <div class="toprow">
+        <div class="brand">
+          <div class="logo">丝</div>
+          <div>
+            <h1>丝路博弈</h1>
+            <p class="sub">第 ${G.round}/6 回合 · ${phaseLabel()}</p>
+          </div>
+        </div>
+        <div class="top-actions">
+          ${canPause ? `<button class="btn sm ghost" data-act="togglePause">${G.paused ? '继续' : '暂停'}</button>` : ''}
+          <button class="btn sm ghost" data-act="toggleAudio">${audioLabel()}</button>
+          <button class="btn sm ghost" data-act="exitRoom">退出</button>
         </div>
       </div>
-      <div class="prices">
-        <div class="chip"><span class="dot silk"></span>丝绸 <b>${fmt(G.prices.silk)}</b></div>
-        <div class="chip"><span class="dot spice"></span>香料 <b>${fmt(G.prices.spice)}</b></div>
+      <div class="priceboard">
+        <div class="ptile silk ${flashSilk ? 'flash' : ''}">
+          <span class="pl"><span class="dot silk"></span>丝绸</span>
+          <span class="pv">${fmt(G.prices.silk)}<span class="pu">金</span></span>
+        </div>
+        <div class="ptile spice ${flashSpice ? 'flash' : ''}">
+          <span class="pl"><span class="dot spice"></span>香料</span>
+          <span class="pv">${fmt(G.prices.spice)}<span class="pu">金</span></span>
+        </div>
       </div>
     </header>
     <section class="players">${cards}</section>
@@ -1321,6 +1600,13 @@ function renderGame(){
   </div>`;
 
   UI.phaseKey = phaseKey;
+  UI.lastPrices = { silk: G.prices.silk, spice: G.prices.spice };
+  if(G.cue && G.cue.id !== UI.lastCueId){
+    UI.lastCueId = G.cue.id;
+    if(G.cue.type === 'event') AudioFX.eventResult();
+    else if(G.cue.type === 'duel') AudioFX.duelResult();
+    else if(G.cue.type === 'victory') AudioFX.victory();
+  }
   if(same){
     window.scrollTo(0, sy);
     const m2 = document.querySelector('.main');
@@ -1332,6 +1618,7 @@ function renderGame(){
 }
 
 function mainHTML(){
+  if(G && G.paused) return pauseView();
   switch(G.phase){
     case 'eventIntro': return eventIntroView();
     case 'eventChoice': return eventChoiceView();
@@ -1343,14 +1630,22 @@ function mainHTML(){
   return '';
 }
 
+function pauseView(){
+  return `<div class="panel paused-card">
+    <div class="eyebrow">已暂停</div>
+    <h2>游戏已暂停</h2>
+    <p class="note">所有倒计时已停住。准备好后点“继续”。</p>
+    <button class="btn primary big" data-act="togglePause">继续</button>
+  </div>`;
+}
+
 function eventIntroView(){
   const def = EVENT_DEFS[G.ev.model];
   return `<div class="panel">
     <div class="eyebrow">第 ${G.round} 回合 · 大事件</div>
     <h2>${def.name}</h2>
-    <p class="rule"><b>规则：</b>${def.desc}</p>
-    <p class="impact"><b>别人怎么做会影响你：</b>${def.impact}</p>
-    <p class="note">所有人同时秘密选择：不公布选择，也不显示已选人数。结束后只更新钱货结果和市价。</p>
+    <div class="story"><span class="scene">场景</span>${esc(EVENT_STORIES[G.ev.model] || '')}</div>
+    <p class="note">所有人同时秘密选择；不公布选择，也不显示已选人数。结束后只更新钱货结果和市价。</p>
     <div class="timer">准备时间还剩 <b data-ends="${G.phaseEndsAt}">--</b> 秒</div>
     ${isHost()
       ? `<div class="btn-row"><button class="btn primary" data-act="skipIntro">开始选择</button></div>`
@@ -1390,8 +1685,6 @@ function eventChoiceView(){
   return `<div class="panel">
     <div class="eyebrow">第 ${G.round} 回合 · 秘密选择</div>
     <h2>${def.name}</h2>
-    <p class="rule">${def.desc}</p>
-    <p class="impact"><b>别人怎么做会影响你：</b>${def.impact}</p>
     ${proposerNote}
     <div class="timer">选择时间还剩 <b data-ends="${G.phaseEndsAt}">--</b> 秒</div>
     ${body}
@@ -1825,14 +2118,44 @@ function timerHTML(ends, label){
 }
 function updateTimers(){
   document.querySelectorAll('[data-ends]').forEach(el => {
+    if(G && G.paused){ el.textContent = '暂停'; return; }
     const ends = Number(el.getAttribute('data-ends'));
     if(!ends){ el.textContent = '--'; return; }
     el.textContent = String(Math.max(0, Math.ceil((ends - NOW()) / 1000)));
   });
 }
 
+function activeDeadline(){
+  if(!G) return null;
+  if(G.duel && G.duel.endsAt) return { obj: G.duel, key: 'endsAt' };
+  if(G.phase === 'market' && G.market && G.market.turnEndsAt) return { obj: G.market, key: 'turnEndsAt' };
+  if(G.phase !== 'lobby' && G.phase !== 'gameOver' && G.phaseEndsAt) return { obj: G, key: 'phaseEndsAt' };
+  return null;
+}
+
+function togglePause(force){
+  if(!G || G.phase === 'lobby' || G.phase === 'gameOver') return;
+  const want = typeof force === 'boolean' ? force : !G.paused;
+  if(want === !!G.paused) return;
+  const now = NOW();
+  if(want){
+    const a = activeDeadline();
+    G.pauseRemaining = a ? Math.max(0, a.obj[a.key] - now) : 0;
+    if(G.market && G.market.aiTurnAt) G.market.aiPauseRemaining = Math.max(0, G.market.aiTurnAt - now);
+    G.paused = true;
+  }else{
+    const a = activeDeadline();
+    if(a) a.obj[a.key] = now + (G.pauseRemaining || 0);
+    if(G.market && G.market.aiPauseRemaining) G.market.aiTurnAt = now + G.market.aiPauseRemaining;
+    G.paused = false;
+    G.pauseRemaining = 0;
+    if(G.market) G.market.aiPauseRemaining = 0;
+  }
+  commit();
+}
+
 /* ============================================================
-   多窗口联机（BroadcastChannel，房主权威）
+   联机（BroadcastChannel + WebRTC，房主权威）
    ============================================================ */
 function bcAvailable(){
   return typeof BroadcastChannel === 'function';
@@ -1862,50 +2185,293 @@ function releaseHostLock(){
   }catch(e){}
   hostLockKey = null;
 }
+
+let rtcHost = [];
+let rtcClient = null;
+let pendingRtc = null;
+
+function genRoomCode(){
+  const A = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+  let s = '';
+  for(let i = 0; i < 4; i++) s += A[Math.floor(rand() * A.length)];
+  return s;
+}
+function encodeSignal(obj){
+  const bytes = new TextEncoder().encode(JSON.stringify(obj));
+  let bin = '';
+  bytes.forEach(b => { bin += String.fromCharCode(b); });
+  return 'SILK1.' + btoa(bin);
+}
+function decodeSignal(code){
+  code = String(code || '').trim();
+  if(!code.startsWith('SILK1.')) throw new Error('邀请码格式不对');
+  const bin = atob(code.slice(6));
+  const bytes = Uint8Array.from(bin, c => c.charCodeAt(0));
+  return JSON.parse(new TextDecoder().decode(bytes));
+}
+function waitIce(pc, ms){
+  return new Promise(resolve => {
+    if(!pc || pc.iceGatheringState === 'complete') return resolve();
+    let done = false;
+    const finish = () => {
+      if(done) return;
+      done = true;
+      try{ pc.removeEventListener('icegatheringstatechange', on); }catch(e){}
+      resolve();
+    };
+    const on = () => { if(pc.iceGatheringState === 'complete') finish(); };
+    pc.addEventListener('icegatheringstatechange', on);
+    setTimeout(finish, ms || 6000);
+  });
+}
+function copyText(t){
+  if(!t) return;
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(t).then(() => toast('已复制'), () => toast('复制失败，请手动选择'));
+  }else{
+    toast('请手动选择复制');
+  }
+}
+
+function netSend(msg){
+  if(channel){ try{ channel.postMessage(msg); }catch(e){} }
+  rtcHost.slice().forEach(c => {
+    try{
+      if(c.dc && c.dc.readyState === 'open') c.dc.send(JSON.stringify(msg));
+    }catch(e){}
+  });
+  if(rtcHost.some(c => !c.dc || c.dc.readyState === 'closed')){
+    rtcHost = rtcHost.filter(c => c.dc && c.dc.readyState !== 'closed');
+  }
+}
+function clientSend(msg){
+  if(rtcClient && rtcClient.dc && rtcClient.dc.readyState === 'open'){
+    try{ rtcClient.dc.send(JSON.stringify(msg)); return; }catch(e){}
+  }
+  if(channel){ try{ channel.postMessage(msg); }catch(e){} }
+}
 function broadcastState(){
-  if(channel && G) channel.postMessage({ type: 'state', state: G });
+  if(G) netSend({ type: 'state', state: G });
 }
 function commit(){
-  if(G && G.mode === 'net' && ROLE === 'host' && channel) broadcastState();
+  if(G && G.mode === 'net' && ROLE === 'host') broadcastState();
   render();
 }
 
+function hostMessage(m){
+  if(!m) return;
+  if(m.type === 'join') hostJoin(m.clientId, m.name);
+  else if(m.type === 'act') applyAction(m.playerId, m.action, m.clientId);
+  else if(m.type === 'leave') hostLeave(m.clientId);
+  else if(m.type === 'pause') togglePause(!!m.paused);
+}
+
+function clientMessage(m){
+  if(!m) return;
+  if(m.type === 'state'){
+    G = m.state;
+    UI.lastSeen = NOW();
+    UI.stale = false;
+    render();
+  }else if(m.type === 'hb'){
+    UI.lastSeen = NOW();
+    if(UI.stale){ UI.stale = false; render(); }
+  }else if(m.type === 'denied' && m.to === clientId){
+    UI.screen = 'denied'; render();
+  }else if(m.type === 'full' && m.to === clientId){
+    toast('房间已满');
+    UI.screen = 'net'; render();
+  }else if(m.type === 'kicked' && m.to === clientId){
+    toast('你已被房主移出房间');
+    resetToHome();
+  }else if(m.type === 'dissolved'){
+    toast('房主已退出，房间解散');
+    resetToHome();
+  }
+}
+
+function wireHostDc(pc, dc){
+  const entry = { pc, dc, cid: null };
+  rtcHost.push(entry);
+  dc.onmessage = ev => {
+    let m = null;
+    try{ m = JSON.parse(ev.data); }catch(e){ return; }
+    if(m && m.type === 'join' && m.clientId) entry.cid = m.clientId;
+    hostMessage(m);
+  };
+  dc.onclose = () => {
+    rtcHost = rtcHost.filter(x => x !== entry);
+    if(entry.cid && G) hostLeave(entry.cid);
+  };
+}
+
+function closeRtcClient(){
+  if(rtcClient && rtcClient.pc){ try{ rtcClient.pc.close(); }catch(e){} }
+  rtcClient = null;
+}
+function closePendingRtc(){
+  if(pendingRtc && pendingRtc.pc){ try{ pendingRtc.pc.close(); }catch(e){} }
+  pendingRtc = null;
+  UI.rtcInvite = '';
+  UI.rtcWaiting = false;
+}
+function closeAllRtc(){
+  if(pendingRtc && pendingRtc.pc){ try{ pendingRtc.pc.close(); }catch(e){} }
+  pendingRtc = null;
+  rtcHost.slice().forEach(c => { try{ c.pc.close(); }catch(e){} });
+  rtcHost = [];
+  closeRtcClient();
+}
+
+async function createRtcInvite(){
+  if(!G || ROLE !== 'host' || G.phase !== 'lobby' || UI.rtcBusy) return;
+  closePendingRtc();
+  UI.rtcBusy = true;
+  render();
+  try{
+    if(typeof RTCPeerConnection !== 'function') throw new Error('浏览器不支持 WebRTC');
+    const pc = new RTCPeerConnection({ iceServers: [] });
+    const dc = pc.createDataChannel('game');
+    wireHostDc(pc, dc);
+    const offer = await pc.createOffer();
+    await pc.setLocalDescription(offer);
+    await waitIce(pc);
+    pendingRtc = { pc, dc };
+    UI.rtcInvite = encodeSignal({ t: 'offer', room: G.room, sdp: pc.localDescription });
+    UI.rtcBusy = false;
+    render();
+  }catch(e){
+    UI.rtcBusy = false;
+    toast('生成邀请码失败：' + (e.message || e));
+    render();
+  }
+}
+
+async function applyRtcReply(code){
+  if(!pendingRtc || !pendingRtc.pc){ toast('请先生成邀请码'); return; }
+  try{
+    const ans = decodeSignal(code);
+    if(!ans || !ans.sdp) throw new Error('bad answer');
+    await pendingRtc.pc.setRemoteDescription(ans.sdp);
+    pendingRtc = null;
+    UI.rtcInvite = '';
+    UI.rtcWaiting = true;
+    render();
+    toast('回应码已应用，等待对方连接…');
+  }catch(e){
+    toast('回应码无法识别');
+  }
+}
+
+async function createRtcAnswer(inviteCode, name){
+  let sig = null;
+  try{ sig = decodeSignal(inviteCode); }catch(e){ toast('邀请码无法识别'); return; }
+  if(!sig.sdp){ toast('邀请码无法识别'); return; }
+  if(typeof RTCPeerConnection !== 'function'){ toast('当前浏览器不支持 WebRTC'); return; }
+  closeRtcClient();
+  if(channel){ try{ channel.close(); }catch(e){} channel = null; }
+  ROLE = 'client';
+  UI.rtcBusy = true;
+  UI.rtcInviteInput = inviteCode;
+  UI.rtcReply = '';
+  UI.lastSeen = NOW();
+  render();
+  try{
+    const pc = new RTCPeerConnection({ iceServers: [] });
+    rtcClient = { pc, dc: null };
+    pc.ondatachannel = ev => {
+      const dc = ev.channel;
+      rtcClient.dc = dc;
+      dc.onopen = () => {
+        UI.rtcWaiting = true;
+        clientSend({ type: 'join', clientId, name });
+        render();
+      };
+      dc.onmessage = ev2 => {
+        let m = null;
+        try{ m = JSON.parse(ev2.data); }catch(e){ return; }
+        clientMessage(m);
+      };
+      dc.onclose = () => {
+        if(G){ toast('与房主的连接已断开'); resetToHome(); }
+      };
+    };
+    await pc.setRemoteDescription(sig.sdp);
+    const answer = await pc.createAnswer();
+    await pc.setLocalDescription(answer);
+    await waitIce(pc);
+    UI.rtcBusy = false;
+    UI.rtcReply = encodeSignal({ t: 'answer', sdp: pc.localDescription });
+    UI.screen = 'rtcWait';
+    store('silkroad_name', name);
+    render();
+  }catch(e){
+    UI.rtcBusy = false;
+    toast('生成回应码失败：' + (e.message || e));
+    render();
+  }
+}
+
+function resetToHome(){
+  G = null;
+  if(channel){ try{ channel.close(); }catch(e){} channel = null; }
+  closeAllRtc();
+  releaseHostLock();
+  ROLE = 'local';
+  UI = { screen: 'home' };
+  render();
+}
+
+function exitRoom(){
+  if(!G){ resetToHome(); return; }
+  const inGame = G.phase !== 'lobby' && G.phase !== 'gameOver';
+  if(inGame){
+    const msg = ROLE === 'host' ? '确定退出？房主退出会解散房间。' : '确定退出房间？';
+    if(!confirm(msg)) return;
+  }
+  if(ROLE === 'host'){
+    netSend({ type: 'dissolved' });
+    setTimeout(resetToHome, 80);
+  }else if(ROLE === 'client'){
+    clientSend({ type: 'leave', clientId });
+    setTimeout(resetToHome, 80);
+  }else{
+    resetToHome();
+  }
+}
+
 function createRoom(name, room){
-  if(!bcAvailable()){ toast('这个浏览器不支持多窗口联机，请改用单机热座'); return; }
-  room = (room || '').trim().toUpperCase().slice(0, 20);
-  if(!room){ toast('请填写房间码'); return; }
+  room = (room || '').trim().toUpperCase().slice(0, 8);
+  if(!room) room = genRoomCode();
   name = (name || '').trim().slice(0, 12) || '房主';
   if(!claimHostLock(room)){
-    toast('这个房间已经有人创建，请改用“加入房间”');
+    toast('这个房间号刚被占用，请重试');
     return;
   }
-  try{
-    channel = new BroadcastChannel('silkroad:' + room);
-  }catch(e){
-    releaseHostLock();
-    toast('无法创建房间：当前打开方式限制跨窗口通信');
-    return;
+  channel = null;
+  if(bcAvailable()){
+    try{
+      channel = new BroadcastChannel('silkroad:' + room);
+      channel.onmessage = ev => hostMessage(ev.data || {});
+    }catch(e){ channel = null; }
   }
-  channel.onmessage = ev => {
-    const m = ev.data || {};
-    if(m.type === 'join') hostJoin(m.clientId, m.name);
-    else if(m.type === 'act') applyAction(m.playerId, m.action, m.clientId);
-    else if(m.type === 'leave') hostLeave(m.clientId);
-  };
   ROLE = 'host';
   PL_SEQ = 0;
+  rtcHost = [];
+  pendingRtc = null;
   G = {
     mode: 'net', phase: 'lobby', room,
     players: [], hostClientId: clientId,
     prices: { silk: 10, spice: 8 },
     round: 0, ev: null, market: null, duel: null, final: null,
-    phaseEndsAt: 0
+    phaseEndsAt: 0, paused: false, pauseRemaining: 0, cue: null
   };
   G.players.push(makePlayer(name, false, clientId));
   store('silkroad_name', name);
   store('silkroad_room', room);
   UI = {};
   commit();
+  if(!channel) toast('同一浏览器自动加入不可用；跨设备可用“邀请”面板');
 }
 
 function hostJoin(cid, name){
@@ -1913,27 +2479,36 @@ function hostJoin(cid, name){
   if(G.phase === 'lobby'){
     if(G.players.some(p => p.clientId === cid)){ broadcastState(); return; }
     if(G.players.length >= 5){
-      if(channel) channel.postMessage({ type: 'full', to: cid });
+      netSend({ type: 'full', to: cid });
       return;
     }
     G.players.push(makePlayer((name || '玩家').trim().slice(0, 12) || '玩家', false, cid));
+    UI.rtcWaiting = false;
     commit();
   }else{
     if(G.players.some(p => p.clientId === cid)){ broadcastState(); return; }
-    if(channel) channel.postMessage({ type: 'denied', to: cid });
+    netSend({ type: 'denied', to: cid });
   }
 }
 
 function hostLeave(cid){
-  if(!G || G.phase !== 'lobby') return;
-  G.players = G.players.filter(p => p.clientId !== cid);
-  commit();
+  if(!G || !cid) return;
+  if(G.phase === 'lobby'){
+    G.players = G.players.filter(p => p.clientId !== cid);
+    commit();
+  }else if(G.phase === 'gameOver'){
+    return;
+  }else{
+    netSend({ type: 'dissolved', reason: 'player-left' });
+    toast('有玩家退出，房间解散');
+    setTimeout(resetToHome, 80);
+  }
 }
 
 function joinRoom(name, room){
-  if(!bcAvailable()){ toast('这个浏览器不支持多窗口联机，请改用单机热座'); return; }
-  room = (room || '').trim().toUpperCase().slice(0, 20);
-  if(!room){ toast('请填写房间码'); return; }
+  room = (room || '').trim().toUpperCase().slice(0, 8);
+  if(!room){ toast('请填写房间号'); return; }
+  if(!bcAvailable()){ toast('当前浏览器不能自动加入，请用跨设备邀请码'); return; }
   name = (name || '').trim().slice(0, 12) || '玩家';
   try{
     channel = new BroadcastChannel('silkroad:' + room);
@@ -1943,23 +2518,7 @@ function joinRoom(name, room){
   }
   ROLE = 'client';
   UI = { screen: 'waiting', lastSeen: NOW() };
-  channel.onmessage = ev => {
-    const m = ev.data || {};
-    if(m.type === 'state'){
-      G = m.state;
-      UI.lastSeen = NOW();
-      UI.stale = false;
-      render();
-    }else if(m.type === 'hb'){
-      UI.lastSeen = NOW();
-      if(UI.stale){ UI.stale = false; render(); }
-    }else if(m.type === 'denied' && m.to === clientId){
-      UI.screen = 'denied'; render();
-    }else if(m.type === 'full' && m.to === clientId){
-      toast('房间已满');
-      UI.screen = 'net'; render();
-    }
-  };
+  channel.onmessage = ev => clientMessage(ev.data || {});
   const send = () => {
     if(channel) channel.postMessage({ type: 'join', clientId, name });
   };
@@ -1975,6 +2534,7 @@ function joinRoom(name, room){
 /* ---------- 主机 AI / 开始 ---------- */
 function addAI(){
   if(!G || G.phase !== 'lobby' || G.players.length >= 5) return;
+  if(G.players.some(p => p.isAI)) return;
   const used = G.players.map(p => p.name);
   const names = ['AI·青', 'AI·白', 'AI·墨', 'AI·灰', 'AI·赤'];
   const nm = names.find(n => !used.includes(n)) || ('AI·' + (G.players.length + 1));
@@ -1987,6 +2547,7 @@ function startGame(){
   G.prices = { silk: 10, spice: 8 };
   G.round = 0;
   G.ev = null; G.market = null; G.duel = null; G.final = null;
+  G.paused = false; G.pauseRemaining = 0; G.cue = null;
   G.players.forEach((p, i) => {
     p.gold = 100; p.silk = 10; p.spice = 10;
     p.debt = 0; p.loan = null; p.comebackUsed = false;
@@ -2036,12 +2597,7 @@ $app.addEventListener('click', e => {
 
   switch(act){
     case 'home':
-      if(channel){ try{ channel.close(); }catch(e){} channel = null; }
-      releaseHostLock();
-      ROLE = 'local';
-      G = null;
-      UI.screen = 'home';
-      render();
+      exitRoom();
       return;
     case 'quick':
       quickStart();
@@ -2073,25 +2629,67 @@ $app.addEventListener('click', e => {
     case 'setupDemo':
       demoAllAI();
       return;
-    case 'netCreate': {
+    case 'netEnter': {
       const name = (document.getElementById('netName') || {}).value || '';
       const room = (document.getElementById('netRoom') || {}).value || '';
-      createRoom(name, room);
+      if(room.trim()) joinRoom(name, room);
+      else createRoom(name, '');
       return;
     }
-    case 'netJoin': {
+    case 'copyRoom':
+      if(G) copyText(G.room || '');
+      return;
+    case 'rtcInvite':
+      createRtcInvite();
+      return;
+    case 'copyRtcInvite':
+      copyText(UI.rtcInvite || '');
+      return;
+    case 'rtcApplyReply': {
+      const code = (document.getElementById('rtcReply') || {}).value || '';
+      applyRtcReply(code);
+      return;
+    }
+    case 'rtcMakeAnswer': {
       const name = (document.getElementById('netName') || {}).value || '';
-      const room = (document.getElementById('netRoom') || {}).value || '';
-      joinRoom(name, room);
+      const code = (document.getElementById('rtcInviteInput') || {}).value || '';
+      UI.rtcInviteInput = code;
+      createRtcAnswer(code, name.trim().slice(0, 12) || '玩家');
       return;
     }
+    case 'copyRtcReply':
+      copyText(UI.rtcReply || '');
+      return;
+    case 'rtcManualReset':
+      closeRtcClient();
+      UI.rtcInviteInput = '';
+      UI.rtcReply = '';
+      UI.rtcBusy = false;
+      UI.screen = 'net';
+      render();
+      return;
+    case 'togglePause':
+      if(!G) return;
+      if(ROLE === 'client') clientSend({ type: 'pause', paused: !G.paused });
+      else togglePause();
+      return;
+    case 'toggleAudio':
+      AudioFX.setMuted(!AudioFX.isMuted());
+      render();
+      return;
+    case 'exitRoom':
+      exitRoom();
+      return;
     case 'addAI':
       if(isHost() && G.phase === 'lobby') addAI();
       return;
     case 'removePlayer':
       if(isHost() && G.phase === 'lobby'){
         const id = b.dataset.id;
-        G.players = G.players.filter(p => p.id !== id || p.clientId === clientId);
+        const pl = P(id);
+        if(!pl) return;
+        G.players = G.players.filter(p => p.id !== id);
+        if(pl.clientId) netSend({ type: 'kicked', to: pl.clientId });
         commit();
       }
       return;
@@ -2168,9 +2766,11 @@ $app.addEventListener('click', e => {
       return;
     }
     case 'buy':
+      AudioFX.trade();
       dispatch(pid, { type: 'buy', good: b.dataset.good, qty: Number(b.dataset.qty) });
       return;
     case 'sell':
+      AudioFX.trade();
       dispatch(pid, { type: 'sell', good: b.dataset.good, qty: Number(b.dataset.qty) });
       return;
     case 'borrow':
@@ -2505,15 +3105,35 @@ function boot(){
   };
   const params = new URLSearchParams(location.search);
   if(params.get('room')) UI.netRoom = params.get('room');
+  syncAudioUI();
   render();
+
+  function dismissWelcome(){
+    const w = document.getElementById('welcome');
+    if(w) w.hidden = true;
+    try{ localStorage.setItem('silkroad_seen_intro', '1'); }catch(e){}
+    AudioFX.unlock();
+  }
+  const wStart = document.getElementById('welcomeStart');
+  const wSkip = document.getElementById('welcomeSkip');
+  if(wStart) wStart.addEventListener('click', dismissWelcome);
+  if(wSkip) wSkip.addEventListener('click', dismissWelcome);
+  let seenIntro = false;
+  try{ seenIntro = localStorage.getItem('silkroad_seen_intro') === '1'; }catch(e){}
+  const wEl = document.getElementById('welcome');
+  if(wEl && !seenIntro) wEl.hidden = false;
+
+  const fab = document.getElementById('audioFab');
+  if(fab) fab.addEventListener('click', () => AudioFX.setMuted(!AudioFX.isMuted()));
+  document.addEventListener('pointerdown', () => AudioFX.unlock(), { once: true, capture: true });
 
   setInterval(updateTimers, 250);
   setInterval(() => {
     const t = NOW();
-    if(ROLE === 'host' && channel && G){
+    if(ROLE === 'host' && (channel || rtcHost.length) && G){
       if(t - lastHb > 2000){
         lastHb = t;
-        try{ channel.postMessage({ type: 'hb' }); }catch(e){}
+        netSend({ type: 'hb' });
         renewHostLock();
       }
     }
@@ -2526,10 +3146,11 @@ function boot(){
 }
 
 window.addEventListener('beforeunload', () => {
-  if(ROLE === 'client' && channel){
-    try{ channel.postMessage({ type: 'leave', clientId }); }catch(e){}
+  if(ROLE === 'client') clientSend({ type: 'leave', clientId });
+  if(ROLE === 'host'){
+    netSend({ type: 'dissolved' });
+    releaseHostLock();
   }
-  if(ROLE === 'host') releaseHostLock();
 });
 
 window.__silkroad = {
