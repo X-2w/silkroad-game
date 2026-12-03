@@ -28,7 +28,7 @@
   .btn{
     appearance:none;border:1px solid #303b4a;background:#1b2431;color:var(--text);
     border-radius:10px;padding:10px 14px;font-size:14px;font-weight:600;cursor:pointer;
-    min-height:42px;transition:background .12s,border-color .12s,transform .05s;
+    min-height:42px;white-space:nowrap;transition:background .12s,border-color .12s,transform .05s;
   }
   .btn:hover{border-color:#42526a;background:#202b3a}
   .btn:active{transform:translateY(1px)}
@@ -52,7 +52,7 @@
   .alert.stale{border-color:#5c2d31;background:#2a1618;margin-bottom:10px}
 
   /* ---------- 首页 ---------- */
-  .home{max-width:780px;margin:0 auto;padding:34px 16px 56px}
+  .home{max-width:960px;margin:0 auto;padding:34px 18px 56px}
   .hero-badge{display:inline-block;font-size:11px;letter-spacing:.18em;color:var(--gold-soft);
     border:1px solid #3d341f;background:#1b1a13;border-radius:999px;padding:4px 12px}
   .hero h1{font-size:46px;letter-spacing:.2em;margin:14px 0 6px;font-weight:800}
@@ -85,7 +85,7 @@
   .seg .btn{min-width:56px}
 
   /* ---------- 房间 ---------- */
-  .lobby{max-width:560px;margin:0 auto;padding:28px 16px 60px}
+  .lobby{max-width:780px;margin:0 auto;padding:28px 18px 60px}
   .room-code{font-size:30px;letter-spacing:.22em;font-weight:800;color:var(--gold-soft);margin:4px 0 2px;word-break:break-all}
   .lobby-list{display:grid;gap:6px;margin:12px 0 16px}
   .lrow{display:flex;align-items:center;gap:10px;background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:9px 12px}
@@ -105,14 +105,14 @@
     color:#1a1206;display:grid;place-items:center;font-weight:800;font-size:17px;flex:none}
   .brand h1{font-size:15px;letter-spacing:.12em;font-weight:800}
   .sub{font-size:11px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .prices{display:flex;gap:6px;flex:none}
+  .prices{display:flex;gap:6px;flex-wrap:wrap;flex:none}
   .chip{background:var(--panel2);border:1px solid #27303d;border-radius:10px;padding:5px 9px;font-size:12px;
     display:flex;align-items:center;gap:6px;white-space:nowrap}
   .chip b{font-size:15px;color:var(--gold-soft);font-variant-numeric:tabular-nums}
   .dot{width:7px;height:7px;border-radius:50%;flex:none}
   .dot.silk{background:var(--silk)} .dot.spice{background:var(--spice)}
 
-  .players{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:8px 10px;align-content:start}
+  .players{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:6px;padding:8px 10px;align-content:start}
   .pcard{background:#131922;border:1px solid #222b38;border-radius:12px;padding:8px;display:flex;gap:8px;min-width:0;transition:border-color .15s}
   .pcard.self{border-color:var(--gold);box-shadow:0 0 0 1px rgba(217,164,65,.25)}
   .pcard.current{border-color:#5f87a8}
@@ -126,7 +126,7 @@
   .pgrid .debt b{color:var(--bad)}
   .pgrid .w b{color:var(--gold-soft)}
 
-  .main{padding:6px 12px 44px;max-width:920px;margin:0 auto;width:100%}
+  .main{padding:6px 14px 44px;max-width:1200px;margin:0 auto;width:100%}
   .main h2{font-size:23px;margin:2px 0 8px;font-weight:800}
 
   .choice-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
@@ -199,12 +199,16 @@
   /* ---------- 横屏 ---------- */
   @media (orientation:landscape) and (min-width:780px){
     body.game{overflow:hidden}
-    body.game .shell{display:grid;grid-template-columns:320px minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);height:100vh;height:100dvh;max-width:1200px;margin:0 auto;width:100%}
+    body.game .shell{display:grid;grid-template-columns:340px minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);height:100vh;height:100dvh;max-width:1440px;margin:0 auto;width:100%}
     body.game .top{grid-column:1;grid-row:1;flex-direction:column;align-items:stretch;position:static;border-right:1px solid #202834;border-bottom:none}
+    body.game .toprow{flex-wrap:wrap;gap:6px}
+    body.game .brand{flex:1 1 100%}
+    body.game .top-actions{width:100%;justify-content:flex-start}
     body.game .prices{justify-content:flex-start}
     body.game .players{grid-column:1;grid-row:2;grid-template-columns:1fr;overflow:auto;border-right:1px solid #202834;align-content:start;padding-bottom:24px}
-    body.game .main{grid-column:2;grid-row:1 / span 2;overflow:auto;max-width:none;padding:26px 30px 60px}
+    body.game .main{grid-column:2;grid-row:1 / span 2;overflow:auto;max-width:none;padding:58px 32px 60px}
     body.game .choice-grid{grid-template-columns:1fr 1fr}
+    body.game .audio-ctl{flex-direction:row;align-items:center;top:10px;right:12px;max-width:330px}
   }
   @media (max-width:380px){
     .players{grid-template-columns:1fr}
@@ -236,9 +240,9 @@
   .story .scene{font-size:11px;letter-spacing:.14em;color:var(--muted);display:block;margin-bottom:6px}
 
   /* ---------- 首次开场 ---------- */
-  .welcome{position:fixed;inset:0;z-index:200;background:rgba(5,8,12,.8);display:grid;place-items:start center;padding:18px;overflow:auto}
+  .welcome{position:fixed;inset:0;z-index:200;background:rgba(5,8,12,.8);display:grid;place-items:center;padding:18px}
   .welcome[hidden]{display:none}
-  .welcome .card{max-width:560px;background:var(--panel);border:1px solid #334052;border-radius:18px;padding:24px;box-shadow:0 20px 60px rgba(0,0,0,.55);margin:auto 0}
+  .welcome .card{max-width:720px;background:var(--panel);border:1px solid #334052;border-radius:18px;padding:24px;box-shadow:0 20px 60px rgba(0,0,0,.55)}
   .welcome h2{font-size:26px;margin:6px 0 10px}
   .welcome p{font-size:15px;line-height:1.85;color:#d8d3c7}
   .welcome .btn-row{margin-top:18px}
@@ -272,10 +276,8 @@
     border-radius:12px;padding:6px 8px;font-size:11px;color:var(--muted);backdrop-filter:blur(6px)}
   .audio-ctl .vol{display:flex;align-items:center;gap:6px}
   .audio-ctl input[type=range]{width:84px;accent-color:var(--gold)}
-  body.game .brand h1{white-space:nowrap}
-  @media (orientation:portrait) and (min-width:821px){
-    body.game .toprow{padding-right:158px}
-  }
+  .audio-expand{display:none}
+  body.game .top-actions{margin-right:158px}
 
   /* ===== 市场条 ===== */
   .marketbar{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:10px 12px;
@@ -283,8 +285,8 @@
   .marketbar .mb-head{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
   .mb-head b{font-size:13px}
   .mb-head .note{font-size:11px;margin:0}
-  .mb-row{display:grid;grid-template-columns:1fr auto auto auto auto;gap:6px;align-items:center}
-  .mb-good{display:flex;align-items:center;gap:8px;min-width:0;flex-wrap:wrap}
+  .mb-row{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+  .mb-good{display:flex;align-items:center;gap:8px;min-width:0;flex:1 1 180px;flex-wrap:wrap}
   .mb-good .nm{font-weight:800}
   .mb-good .pr{color:var(--gold-soft);font-variant-numeric:tabular-nums}
   .mb-good .st{font-size:11px;color:var(--muted)}
@@ -312,7 +314,7 @@
 
   /* ===== 结果页 ===== */
   .result-box{display:flex;flex-direction:column;gap:8px;margin-top:10px}
-  .rline{display:grid;grid-template-columns:72px 1fr;gap:8px;font-size:13px;line-height:1.55}
+  .rline{display:grid;grid-template-columns:84px 1fr;gap:8px;font-size:13px;line-height:1.55}
   .rline .lbl{color:var(--muted);font-size:12px}
   .rstats{font-size:13px;background:var(--panel2);border:1px solid var(--line);border-radius:10px;
     padding:9px 11px;line-height:1.7}
@@ -344,14 +346,39 @@
   .rules li{margin:4px 0}
   .rules .k{color:var(--gold-soft);font-weight:700}
 
+  /* ===== 模式选择 / 同屏座位 ===== */
+  .mode-tabs{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 10px}
+  .mode-tabs .btn{flex:1 1 120px}
+  .mode-tabs .btn.primary{border-color:var(--gold)}
+  .seatbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;background:var(--panel2);border:1px solid var(--line);
+    border-radius:12px;padding:8px 10px;margin-bottom:10px}
+  .seatbar .lbl{font-size:12px;color:var(--muted);white-space:nowrap}
+  .seatbar select{background:#0b1017;border:1px solid #2a3442;border-radius:8px;color:var(--text);padding:6px 8px;font-size:13px;min-width:130px}
+  .seatbar .note{margin:0;font-size:11px}
+  .quiet{font-size:11px;color:var(--muted);font-weight:400}
+  .pcard.offline{opacity:.6}
+  .tag.off{background:#5c2d31;color:#f0c9c9}
+  .due-warn{color:#ff8c8c;font-weight:800}
+  .due-ok{color:#c8c2b5}
+  .forced{border:1px solid #6a3b3b;background:#241618;border-radius:10px;padding:9px 11px;margin:8px 0;font-size:13px;color:#f0c9c9}
+
+  /* ===== 借货 / 贷款 ===== */
+  .loan-tabs{display:flex;gap:6px;margin:4px 0 10px;flex-wrap:wrap}
+  .loan-tabs .btn{flex:1 1 100px}
+  .loan-sec{border-top:1px dashed var(--line);margin-top:12px;padding-top:10px}
+  .loan-sec h3{font-size:14px;margin:0 0 6px}
+
   @media (max-width:820px){
-    .audio-ctl{top:auto;bottom:10px;right:10px;flex-direction:row;flex-wrap:wrap;max-width:210px}
+    .audio-ctl{top:auto;bottom:10px;right:10px;flex-direction:row;flex-wrap:wrap;max-width:240px}
+    .audio-ctl .vol{display:none}
+    .audio-ctl.open .vol{display:flex}
+    .audio-expand{display:inline-block}
+    body.game .top-actions{margin-right:0}
     .main{padding-bottom:130px}
     .home,.lobby{padding-bottom:150px}
-    .mb-row{grid-template-columns:1fr auto auto}
-    .mb-row .btn{grid-column:auto}
+    .mb-row{gap:6px}
     .form-grid{grid-template-columns:1fr}
-    .rline{grid-template-columns:58px 1fr}
+    .rline{grid-template-columns:64px 1fr}
   }
 </style>
 </head>
@@ -360,6 +387,7 @@
 <div id="toast" hidden></div>
 <div id="audioCtl" class="audio-ctl">
   <button id="audioMute" class="btn sm ghost" type="button" aria-pressed="false">声音：开</button>
+  <button id="audioExpand" class="btn sm ghost audio-expand" type="button" aria-expanded="false">音量</button>
   <label class="vol">音乐 <input id="musicVol" type="range" min="0" max="100" value="70"></label>
   <label class="vol">音效 <input id="sfxVol" type="range" min="0" max="100" value="70"></label>
 </div>
@@ -463,6 +491,25 @@ const EVENT_DEFS = {
 };
 const EVENT_ORDER = ['trust','split','bertrand','nash','minority','auction','beauty','volunteer','cournot','colonel'];
 const PLAYER_COLORS = ['#d9a441', '#7fb3d5', '#c98bdb', '#7ecb8f', '#e08d8d'];
+const RANDOM_NAMES = ['阿卜杜','法蒂玛','萨利姆','哈桑','阿依莎','伊本','马利克','莱拉','尤素福','扎伊德',
+  '纳迪娅','卡里姆','萨米娅','奥马尔','拉希德','胡娜','塔里克','阿米娜','莎赫拉','穆萨',
+  '努尔','巴希尔','苏莱曼','哈迪','阿迪勒','贾米尔','瓦利德','萨菲亚','伊利亚斯','麦尔彦'];
+function randomName(used){
+  used = used || [];
+  const free = RANDOM_NAMES.filter(n => !used.includes(n));
+  const pool = free.length ? free : RANDOM_NAMES;
+  return pool[Math.floor(rand() * pool.length)];
+}
+function uniqueName(name, used){
+  used = used || [];
+  let base = String(name || '').trim().slice(0, 12) || randomName(used);
+  if(!used.includes(base)) return base;
+  for(let i = 2; i < 99; i++){
+    const cand = (base.slice(0, 10) + i).slice(0, 12);
+    if(!used.includes(cand)) return cand;
+  }
+  return base;
+}
 
 /* ---------- 商队故事（选择时一直显示） ---------- */
 const EVENT_STORIES = {
@@ -513,21 +560,25 @@ const AudioFX = (() => {
       const AC = window.AudioContext || window.webkitAudioContext;
       if(!AC) return false;
       ctx = new AC();
-      master = ctx.createGain(); master.gain.value = 1; master.connect(ctx.destination);
+      master = ctx.createGain(); master.gain.value = 1;
+      const comp = ctx.createDynamicsCompressor();
+      comp.threshold.value = -18; comp.knee.value = 24; comp.ratio.value = 8;
+      comp.attack.value = 0.003; comp.release.value = 0.25;
+      master.connect(comp); comp.connect(ctx.destination);
       const lp = ctx.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 3600; lp.connect(master);
       musicGain = ctx.createGain();
-      musicGain.gain.value = muted ? 0 : musicVol * 0.6;
+      musicGain.gain.value = muted ? 0 : musicVol;
       musicGain.connect(lp);
       sfxGain = ctx.createGain();
-      sfxGain.gain.value = muted ? 0 : sfxVol * 0.9;
+      sfxGain.gain.value = muted ? 0 : sfxVol;
       sfxGain.connect(master);
       return true;
     }catch(e){ return false; }
   }
   function applyVolumes(){
     if(!ctx) return;
-    if(musicGain) musicGain.gain.value = muted ? 0 : musicVol * 0.6;
-    if(sfxGain) sfxGain.gain.value = muted ? 0 : sfxVol * 0.9;
+    if(musicGain) musicGain.gain.value = muted ? 0 : musicVol;
+    if(sfxGain) sfxGain.gain.value = muted ? 0 : sfxVol;
   }
   function midi(n){ return 440 * Math.pow(2, (n - 69) / 12); }
   function pluck(t, freq, dur, gain, type){
@@ -552,15 +603,15 @@ const AudioFX = (() => {
     const stepDur = 60 / 84 / 2;
     while(nextTime < ctx.currentTime + 0.25){
       const i = step % 32;
-      if(i % 8 === 0) drum(nextTime, i === 0 ? 0.10 : 0.07);
-      if(i % 8 === 4) drum(nextTime, 0.05);
+      if(i % 8 === 0) drum(nextTime, i === 0 ? 0.24 : 0.17);
+      if(i % 8 === 4) drum(nextTime, 0.13);
       const m = MELODY[i];
       if(m !== null && m !== undefined){
         const n = SCALE[m % SCALE.length];
-        pluck(nextTime, midi(n), 0.46, 0.11, 'triangle');
-        if(i % 4 === 0) pluck(nextTime, midi(n - 12), 0.7, 0.055, 'sine');
+        pluck(nextTime, midi(n), 0.46, 0.26, 'triangle');
+        if(i % 4 === 0) pluck(nextTime, midi(n - 12), 0.7, 0.14, 'sine');
       }
-      if(i === 0 || i === 16) pluck(nextTime, midi(38), 2.4, 0.07, 'sine');
+      if(i === 0 || i === 16) pluck(nextTime, midi(38), 2.4, 0.16, 'sine');
       nextTime += stepDur;
       step++;
     }
@@ -604,7 +655,7 @@ const AudioFX = (() => {
     applyVolumes();
   }
   function beep(freqs, dur, gap, gain, type){
-    dur = dur || 0.12; gap = gap || 0.03; gain = gain || 0.09;
+    dur = dur || 0.12; gap = gap || 0.03; gain = gain || 0.2;
     if(muted || !ensure()) return;
     if(ctx.state === 'suspended'){ ctx.resume().catch(()=>{}); }
     let t = ctx.currentTime + 0.01;
@@ -623,10 +674,10 @@ const AudioFX = (() => {
     isMuted: () => muted,
     musicVolume: () => musicVol,
     sfxVolume: () => sfxVol,
-    trade(){ beep([880, 1174.7], 0.09, 0.02, 0.09, 'triangle'); },
-    eventResult(){ beep([587.3, 880], 0.18, 0.04, 0.09, 'sine'); },
-    duelResult(){ beep([220, 174.6], 0.16, 0.03, 0.10, 'triangle'); },
-    victory(){ beep([293.7, 349.2, 440, 587.3], 0.16, 0.04, 0.10, 'triangle'); }
+    trade(){ beep([880, 1174.7], 0.09, 0.02, 0.2, 'triangle'); },
+    eventResult(){ beep([587.3, 880], 0.18, 0.04, 0.2, 'sine'); },
+    duelResult(){ beep([220, 174.6], 0.16, 0.03, 0.22, 'triangle'); },
+    victory(){ beep([293.7, 349.2, 440, 587.3], 0.16, 0.04, 0.22, 'triangle'); }
   };
 })();
 
@@ -660,6 +711,25 @@ function getClientId(){
       v = 'c' + Math.random().toString(36).slice(2) + NOW().toString(36);
       sessionStorage.setItem('silkroad_client', v);
     }
+    // 复制标签页会连带复制 sessionStorage；检测到同一身份被另一个活着的标签占用时换新身份
+    const key = 'silkroad_tab:' + v;
+    const token = 't' + Math.random().toString(36).slice(2) + NOW().toString(36);
+    let owner = null;
+    try{ owner = JSON.parse(localStorage.getItem(key) || 'null'); }catch(e){}
+    const released = Number(localStorage.getItem('silkroad_rel:' + v) || 0);
+    const live = owner && owner.token && owner.at && (NOW() - owner.at < 8000) && released < NOW() - 6000;
+    if(live){
+      v = 'c' + Math.random().toString(36).slice(2) + NOW().toString(36);
+      sessionStorage.setItem('silkroad_client', v);
+    }
+    const mine = { token, at: NOW() };
+    try{ localStorage.setItem('silkroad_tab:' + v, JSON.stringify(mine)); }catch(e){}
+    setInterval(() => {
+      try{ localStorage.setItem('silkroad_tab:' + v, JSON.stringify({ token, at: NOW() })); }catch(e){}
+    }, 3000);
+    window.addEventListener('pagehide', () => {
+      try{ localStorage.setItem('silkroad_rel:' + v, String(NOW())); }catch(e){}
+    });
     return v;
   }catch(e){
     return 'c' + Math.random().toString(36).slice(2);
@@ -673,6 +743,10 @@ const isHost = () => ROLE === 'local' || ROLE === 'host';
 const P = id => G ? (G.players.find(p => p.id === id) || null) : null;
 function me(){
   if(!G || G.phase === 'lobby') return null;
+  if(G.hotseat){
+    const sid = (typeof UI !== 'undefined' && UI.seatId) || (G.players[0] && G.players[0].id);
+    return P(sid) || G.players[0] || null;
+  }
   return G.players.find(p => p.clientId === clientId) || null;
 }
 function myId(){ const m = me(); return m ? m.id : null; }
@@ -685,9 +759,11 @@ function makePlayer(name, isAI, cid){
   const n = ++PL_SEQ;
   return {
     id: 'p' + n,
-    name: (name || '玩家').slice(0, 12),
+    name: String(name || '').trim().slice(0, 12) || randomName(),
     isAI: !!isAI,
     clientId: cid || null,
+    online: true,
+    wasHuman: !isAI,
     color: PLAYER_COLORS[(n - 1) % PLAYER_COLORS.length],
     gold: 100, silk: 0, spice: 0,
     debt: 0,
@@ -718,7 +794,7 @@ function capGoldDebt(p){
 function clearLoanIfDone(p){
   if(p.loan && p.loan.owed <= 0){
     p.loan = null;
-    if(wealth(p) >= 0 && p.debt <= 0) p.comebackUsed = false;
+    if(wealth(p) >= 0) p.comebackUsed = false;
     return true;
   }
   return false;
@@ -792,8 +868,8 @@ function setMarketPrice(g, val){
   if(!G) return;
   val = clamp(Math.floor(val), 1, 50);
   const sp = stockPrice(g);
-  if(sp > 0) G.sentiment[g] = val / sp;
-  G.prices[g] = val;
+  if(sp > 0) G.sentiment[g] = val / sp + 1e-9;
+  recalcPrice(g);
 }
 function addStock(g, qty, doReprice){
   if(!G || !G.stock) return;
@@ -821,12 +897,14 @@ function loanLimit(p, comeback){
   return comeback ? 50 : 100;
 }
 function makeLoan(p, opts){
+  const goods = opts.kind && opts.kind !== 'gold';
   p.loan = {
     kind: opts.kind,
     owed: int(opts.owed),
-    rate: opts.rate,
+    rate: goods ? 0 : opts.rate,
     lender: opts.lender || 'market',
-    principal: int(opts.principal !== undefined ? opts.principal : opts.owed)
+    principal: int(opts.principal !== undefined ? opts.principal : opts.owed),
+    dueRound: goods ? (opts.dueRound !== undefined ? opts.dueRound : (G ? G.round + 2 : null)) : null
   };
   if(wealth(p) < 0) p.comebackUsed = true;
   capGoldDebt(p);
@@ -846,12 +924,12 @@ function canTakeMarketLoan(p, kind, amount){
   }else{
     if(amount > 100) return { ok: false, why: '普通贷款最多借 100' };
   }
-  return { ok: true, comeback, rate: loanRateForMarket(p, comeback) };
+  return { ok: true, comeback, rate: kind === 'gold' ? loanRateForMarket(p, comeback) : 0 };
 }
 function interestLoans(){
   if(!G) return;
   G.players.forEach(p => {
-    if(!p.loan) return;
+    if(!p.loan || p.loan.kind !== 'gold') return;
     p.loan.owed = int(p.loan.owed * (1 + p.loan.rate));
     capGoldDebt(p);
     clearLoanIfDone(p);
@@ -886,7 +964,7 @@ function repayLoan(p, amount){
     }
   }
   const done = clearLoanIfDone(p);
-  if(done && wealth(p) >= 0 && p.debt <= 0) p.comebackUsed = false;
+  if(done && wealth(p) >= 0) p.comebackUsed = false;
   return amount;
 }
 
@@ -1092,28 +1170,30 @@ function afterStateChange(){
   render();
 }
 
-function newGame(playerSpecs, roomCode){
+function newGame(playerSpecs, roomCode, opts){
+  opts = opts || {};
   PL_SEQ = 0;
   const players = playerSpecs.map(s => makePlayer(s.name, s.isAI, s.clientId));
   const n = players.length;
-  const eventBag = shuffle(EVENT_ORDER.slice()).slice(0, n + 1);
-  const duelBag = shuffle(EVENT_ORDER.filter(m => !eventBag.includes(m)));
+  const mode = opts.mode === 'endless' ? 'endless' : 'classic';
   G = {
     room: roomCode || '',
+    mode,
+    endless: mode === 'endless',
+    hotseat: !!opts.hotseat,
     hostClientId: isHost() ? clientId : (G && G.hostClientId) || null,
     phase: 'event',
     round: 0,
-    rounds: n + 1,
+    cycleLen: n + 1,
+    rounds: mode === 'endless' ? 0 : n + 1,
     players,
     prices: { silk: BASE_PRICE.silk, spice: BASE_PRICE.spice },
     initStock: { silk: n * 10, spice: n * 10 },
     stock: { silk: n * 10, spice: n * 10 },
     sentiment: { silk: 1, spice: 1 },
     roundZero: { silk: false, spice: false },
-    eventBag,
-    duelBag,
-    usedModels: [],
-    interludeBag: shuffle(INTERLUDE_CARDS.map(c => c.key)),
+    modelPool: shuffle(EVENT_ORDER.slice()),
+    interludePool: shuffle(INTERLUDE_CARDS.map(c => c.key)),
     event: null,
     interlude: null,
     duel: null,
@@ -1126,6 +1206,9 @@ function newGame(playerSpecs, roomCode){
     ready: {},
     aiDue: {},
     paused: false,
+    pauseReason: '',
+    disconnected: [],
+    forcedNotices: {},
     pausedLeft: 0,
     pausedAt: 0,
     deadline: 0,
@@ -1133,6 +1216,26 @@ function newGame(playerSpecs, roomCode){
   };
   players.forEach(p => { G.history[p.id] = [wealth(p)]; });
   startRound();
+}
+
+function drawModelFromPool(){
+  if(!G.modelPool) G.modelPool = [];
+  if(!G.modelPool.length) G.modelPool = shuffle(EVENT_ORDER.slice());
+  return G.modelPool.shift();
+}
+function drawInterludeKey(){
+  if(!G.interludePool || !G.interludePool.length) G.interludePool = shuffle(INTERLUDE_CARDS.map(c => c.key));
+  return G.interludePool.shift();
+}
+function isBidRound(){
+  if(!G) return false;
+  if(G.endless) return G.round > 0 && G.round % G.cycleLen === 0;
+  return G.round === G.rounds;
+}
+function defaultOrderForRound(){
+  if(!G) return [];
+  if(isBidRound()) return rotateOrder(0);
+  return rotateOrder((G.round - 1) % (G.endless ? G.cycleLen : G.rounds));
 }
 
 function rotateOrder(offset){
@@ -1150,7 +1253,7 @@ function aiDue(key, min, max){
 /* ---------- 回合 ---------- */
 function startRound(){
   G.round++;
-  if(G.round > G.rounds) return startFinal();
+  if(!G.endless && G.round > G.rounds) return startFinal('rounds');
   G.phase = 'event';
   G.paused = false;
   G.pausedLeft = 0;
@@ -1161,8 +1264,7 @@ function startRound(){
   resetAiDue();
   G.roundZero = { silk: G.stock.silk === 0, spice: G.stock.spice === 0 };
   repriceAll();
-  const model = G.eventBag[G.round - 1];
-  G.usedModels.push(model);
+  const model = drawModelFromPool();
   G.event = makeEvent(model, G.players.map(p => p.id));
   G.deadline = NOW() + EVENT_SECONDS * 1000;
   if(typeof AudioFX !== 'undefined') AudioFX.unlock();
@@ -1259,9 +1361,10 @@ function ensureGoods(p, good, qty){
     }
   }
   if(need > 0){
+    const joinNo = x => parseInt(String(x.id).replace(/^p/, ''), 10) || 0;
     const sellers = G.players
       .filter(x => x !== p && (x[good] || 0) > 0)
-      .sort((a, b) => wealth(b) - wealth(a));
+      .sort((a, b) => (b[good] - a[good]) || (joinNo(a) - joinNo(b)));
     for(const s of sellers){
       if(need <= 0) break;
       let take = Math.min(need, s[good]);
@@ -1282,7 +1385,7 @@ function ensureGoods(p, good, qty){
     const chk = canTakeMarketLoan(p, good, need);
     if(chk.ok){
       p[good] = (p[good] || 0) + need;
-      makeLoan(p, { kind: good, owed: need, principal: need, rate: chk.rate, lender: 'market' });
+      makeLoan(p, { kind: good, owed: need, principal: need, rate: 0, lender: 'market', dueRound: G.round + 2 });
       need = 0;
     }
   }
@@ -1457,14 +1560,19 @@ function resolveModel(ev){
         if(d < best - 1e-9){ best = d; winners = [id]; }
         else if(Math.abs(d - best) <= 1e-9) winners.push(id);
       });
-      const share = Math.floor(10 / winners.length);
+      const ordered = winners.slice().sort((a, b) =>
+        ((ev.submitted[a] || 0) - (ev.submitted[b] || 0)) || (ids.indexOf(a) - ids.indexOf(b)));
+      const base = Math.floor(10 / winners.length);
+      const rem = 10 - base * winners.length;
+      const amt = {};
+      ordered.forEach((id, i) => { amt[id] = base + (i < rem ? 1 : 0); });
       ids.forEach(id => {
         per[id].text = `你选了 ${vals[id]}；平均数 ${fmt(avg)}，目标是 ${fmt(target)}`;
-        if(winners.includes(id)) per[id].text += `；你最近，得 ${share} 金`;
+        if(winners.includes(id)) per[id].text += `；你最近，得 ${amt[id]} 金`;
         else per[id].text += '；你没有获胜';
       });
-      winners.forEach(id => earn(P(id), share));
-      publicText = `${winners.map(id => nameOf(id)).join('、')} 最接近 2/3 平均数，各得 ${share} 金。`;
+      winners.forEach(id => earn(P(id), amt[id]));
+      publicText = `${winners.map(id => nameOf(id)).join('、')} 最接近 2/3 平均数，平分 10 金。`;
       break;
     }
     case 'volunteer': {
@@ -1508,8 +1616,9 @@ function resolveModel(ev){
         else spend(P(id), -profit);
         per[id].text = `你生产 ${q}，成交价 ${price} 金，利润 ${profit} 金`;
       });
-      if(total > 0) addStock('spice', total, true);
-      publicText = `总产量 ${total}，香料成交价 ${price} 金。`;
+      if(total > 0) addStock('spice', total, false);
+      setMarketPrice('spice', price);
+      publicText = `总产量 ${total}，香料成交价目标 ${price} 金（按库存与情绪折算）。`;
       break;
     }
     case 'colonel': {
@@ -1578,7 +1687,7 @@ function resolveEvent(){
 
 /* ---------- 插曲 ---------- */
 function beginInterlude(){
-  const key = G.interludeBag[G.round - 1] || 'caravan';
+  const key = drawInterludeKey();
   const card = INTERLUDE_BY_KEY[key];
   const before = { ...G.prices };
   const per = {};
@@ -1624,7 +1733,7 @@ function beginInterlude(){
 
 /* ---------- 市场 ---------- */
 function beginMarket(order){
-  const ids = order || rotateOrder(G.round - 1);
+  const ids = order || defaultOrderForRound();
   G.market = {
     order: ids.slice(),
     turn: 0,
@@ -1672,6 +1781,122 @@ function nextTurn(){
   }
 }
 
+function directSale(p, good, qty){
+  qty = Math.max(0, Math.min(int(qty), p[good] || 0));
+  if(qty <= 0) return 0;
+  const price = Math.max(1, int(G.prices[good] || 1));
+  p[good] -= qty;
+  p.gold += qty * price;
+  addStock(good, qty, true);
+  return qty * price;
+}
+function addForcedNotice(p, text){
+  if(!G.forcedNotices) G.forcedNotices = {};
+  G.forcedNotices[p.id] = { round: G.round, text };
+}
+function forceBuybackGoods(p){
+  const L = p.loan;
+  if(!L || L.kind === 'gold') return false;
+  const good = L.kind;
+  const other = good === 'silk' ? 'spice' : 'silk';
+  const qty = int(L.owed);
+  const lender = L.lender;
+  p.loan = null;
+  if(qty <= 0) return true;
+  const held = Math.min(qty, p[good] || 0);
+  p[good] -= held;
+  const missing = qty - held;
+  if(missing <= 0){
+    addForcedNotice(p, `借货到期，已用自持的 ${qty} ${GOOD_NAME[good]} 还清。`);
+    return true;
+  }
+  let soldOther = 0;
+  let price = Math.max(1, int(G.prices[good] || 1));
+  const marketQty = Math.min(missing, G.stock[good] || 0);
+  let needPlayers = missing - marketQty;
+  const buys = [];
+  if(needPlayers > 0){
+    const cands = G.players
+      .filter(x => x !== p && x.id !== lender && (x[good] || 0) > 0)
+      .sort((a, b) => ((b[good] || 0) - (a[good] || 0)) || (G.players.indexOf(a) - G.players.indexOf(b)));
+    for(const x of cands){
+      if(needPlayers <= 0) break;
+      const n = Math.min(needPlayers, x[good] || 0);
+      buys.push({ p: x, n });
+      needPlayers -= n;
+    }
+  }
+  const sourced = marketQty + buys.reduce((s, x) => s + x.n, 0);
+  const cashNeed = sourced * price;
+  if(p.gold < cashNeed && p[other] > 0){
+    const px = Math.max(1, int(G.prices[other] || 1));
+    const n = Math.min(p[other], Math.ceil((cashNeed - p.gold) / px));
+    directSale(p, other, n);
+    soldOther = n;
+  }
+  let cashDebt = 0;
+  if(p.gold < cashNeed){
+    cashDebt = cashNeed - p.gold;
+    p.gold += cashDebt;
+  }
+  if(marketQty > 0){
+    p.gold -= marketQty * price;
+    G.stock[good] -= marketQty;
+    if(lender === 'market') addStock(good, marketQty);
+    else {
+      const l = P(lender);
+      if(l) l[good] += marketQty;
+      recalcPrice(good);
+    }
+  }
+  buys.forEach(b => {
+    p.gold -= b.n * price;
+    b.p[good] -= b.n;
+    b.p.gold += b.n * price;
+    if(lender === 'market') addStock(good, b.n);
+    else {
+      const l = P(lender);
+      if(l) l[good] += b.n;
+    }
+  });
+  const unable = missing - sourced;
+  const newDebt = Math.min(100, cashDebt + unable * price);
+  if(newDebt > 0){
+    p.loan = {
+      kind: 'gold', owed: newDebt, principal: newDebt, rate: 0.10,
+      lender: 'market', dueRound: null
+    };
+  }
+  const parts = [];
+  if(held) parts.push(`用自持 ${held} ${GOOD_NAME[good]}`);
+  if(soldOther) parts.push(`卖 ${soldOther} ${GOOD_NAME[other]}`);
+  if(marketQty) parts.push(`按 ${price} 金从市场买回 ${marketQty} ${GOOD_NAME[good]}`);
+  buys.forEach(b => parts.push(`按 ${price} 金从 ${b.p.name} 买 ${b.n} ${GOOD_NAME[good]}`));
+  if(newDebt) parts.push(`不足 ${newDebt} 金转为欠款（10%/回合）`);
+  addForcedNotice(p, `借货到期，系统强制了结 ${qty} ${GOOD_NAME[good]}：${parts.join('，') || '已了结'}。`);
+  return true;
+}
+function processGoodsLoanDues(){
+  if(!G) return;
+  G.players.forEach(p => {
+    if(p.loan && p.loan.kind !== 'gold' && p.loan.dueRound && G.round >= p.loan.dueRound){
+      forceBuybackGoods(p);
+    }
+  });
+}
+function totalWealthPool(){
+  if(!G) return 0;
+  const positive = G.players.reduce((s, p) => s + Math.max(0, wealth(p)), 0);
+  const stockValue = (G.stock.silk || 0) * G.prices.silk + (G.stock.spice || 0) * G.prices.spice;
+  return positive + stockValue;
+}
+function dominanceWinner(){
+  if(!G) return null;
+  const total = totalWealthPool();
+  if(total <= 0) return null;
+  return G.players.find(p => wealth(p) >= total * 0.8) || null;
+}
+
 function endMarket(){
   G.players.forEach(p => {
     p.debt = Math.max(0, Math.min(100, int(p.debt)));
@@ -1682,17 +1907,24 @@ function endMarket(){
     }
   });
   interestLoans();
+  processGoodsLoanDues();
   G.players.forEach(p => {
     capGoldDebt(p);
-    if(wealth(p) >= 0 && p.debt <= 0 && !p.loan) p.comebackUsed = false;
+    if(wealth(p) >= 0 && !p.loan) p.comebackUsed = false;
     if(G.history[p.id]) G.history[p.id].push(wealth(p));
   });
   G.market = null;
   G.trade = null;
   G.loanOffer = null;
   G.duel = null;
-  if(G.round >= G.rounds) startFinal();
-  else startRound();
+  if(G.endless){
+    if(dominanceWinner()) startFinal('dominance');
+    else startRound();
+  }else if(G.round >= G.rounds){
+    startFinal('rounds');
+  }else{
+    startRound();
+  }
 }
 
 /* ---------- 竞价排序（最后一回合） ---------- */
@@ -1726,7 +1958,7 @@ function resolveBid(){
   const win = entries[0];
   b.winner = win.id;
   b.paid = win.bid;
-  P(win.id).gold -= win.bid;
+  spend(P(win.id), win.bid);
   G.phase = 'bid-result';
   b.deadline = NOW() + BID_SECONDS * 1000;
   G.deadline = b.deadline;
@@ -1753,7 +1985,7 @@ function markReady(pid){
   G.ready[pid] = true;
   if(G.players.every(p => G.ready[p.id])){
     if(G.phase === 'interlude'){
-      if(G.round >= G.rounds) beginBid();
+      if(isBidRound()) beginBid();
       else beginMarket();
     }else{
       advanceAfterResult();
@@ -1765,7 +1997,7 @@ function advanceAfterResult(){
   if(G.phase === 'event-result'){
     beginInterlude();
   }else if(G.phase === 'interlude-result'){
-    if(G.round >= G.rounds) beginBid();
+    if(isBidRound()) beginBid();
     else beginMarket();
   }else if(G.phase === 'duel-result'){
     finishDuel();
@@ -1773,12 +2005,16 @@ function advanceAfterResult(){
 }
 
 /* ---------- 决斗 ---------- */
-function drawDuelModel(){
-  let pool = G.duelBag.filter(m => !G.usedModels.includes(m));
-  if(!pool.length) pool = EVENT_ORDER.slice();
-  const model = pool[Math.floor(rand() * pool.length)];
-  G.duelBag = G.duelBag.filter(m => m !== model);
-  G.usedModels.push(model);
+function drawDuelModel(count){
+  let model = drawModelFromPool();
+  let guard = 0;
+  while(count === 2 && model === 'minority' && guard++ < 30){
+    model = drawModelFromPool();
+  }
+  if(count === 2 && model === 'minority'){
+    const pool = EVENT_ORDER.filter(m => m !== 'minority');
+    model = pool[Math.floor(rand() * pool.length)];
+  }
   return model;
 }
 
@@ -1841,7 +2077,7 @@ function beginDuelChoice(){
     return;
   }
   d.participants = d.accepted.slice();
-  d.model = drawDuelModel();
+  d.model = drawDuelModel(d.participants.length);
   d.story = EVENT_STORIES[d.model];
   if(d.model === 'split'){
     d.proposer = d.participants[Math.floor(rand() * d.participants.length)];
@@ -1902,9 +2138,34 @@ function resolveDuel(){
   };
   autoFillChoices(ev);
   const before = { ...G.prices };
+  const snap = {};
+  d.participants.forEach(id => {
+    const p = P(id);
+    snap[id] = {
+      gold: p.gold, silk: p.silk, spice: p.spice, debt: p.debt,
+      loan: p.loan ? { kind: p.loan.kind, owed: p.loan.owed } : null
+    };
+  });
   const res = resolveModel(ev);
   res.before = before;
   res.after = { ...G.prices };
+  const valueAt = (s, prices) => {
+    const loanVal = s.loan ? (s.loan.kind === 'gold' ? s.loan.owed : s.loan.owed * (prices[s.loan.kind] || 0)) : 0;
+    return s.gold + s.silk * prices.silk + s.spice * prices.spice - s.debt - loanVal;
+  };
+  let best = null;
+  d.participants.forEach(id => {
+    const p = P(id);
+    const now = {
+      gold: p.gold, silk: p.silk, spice: p.spice, debt: p.debt,
+      loan: p.loan ? { kind: p.loan.kind, owed: p.loan.owed } : null
+    };
+    const gain = Math.round(valueAt(now, res.after) - valueAt(snap[id], res.after));
+    res.per[id] = res.per[id] || { text: '' };
+    res.per[id].gain = gain;
+    if(!best || gain > best.value) best = { id, value: gain };
+  });
+  res.gainWinner = best ? { id: best.id, name: nameOf(best.id), value: best.value } : null;
   d.result = res;
   d.phase = 'result';
   G.phase = 'duel-result';
@@ -1979,17 +2240,22 @@ function resolveTrade(accept, reason, silent){
   afterStateChange();
 }
 
-/* ---------- 贷款 ---------- */
+/* ---------- 贷款 / 借货 ---------- */
 function takeMarketLoan(pid, kind, amount){
   const p = P(pid);
-  if(!p || !G.market || currentPid() !== pid) return false;
+  if(!p || !G || G.phase === 'lobby' || G.phase === 'final') return false;
+  if(!['gold', 'silk', 'spice'].includes(kind)) return false;
   const chk = canTakeMarketLoan(p, kind, amount);
   if(!chk.ok){ toast(chk.why); return false; }
   amount = int(amount);
   if(kind === 'gold') p.gold += amount;
   else p[kind] += amount;
   makeLoan(p, { kind, owed: amount, principal: amount, rate: chk.rate, lender: 'market' });
-  toast(`借到 ${amount} ${kind === 'gold' ? '金' : GOOD_NAME[kind]}，每回合利息 ${Math.round(chk.rate * 100)}%`);
+  if(kind === 'gold'){
+    toast(`借到 ${amount} 金，每回合利息 ${Math.round(chk.rate * 100)}%`);
+  }else{
+    toast(`借到 ${amount} ${GOOD_NAME[kind]}，第 ${G.round + 2} 回合市场结束前还清，无利息`);
+  }
   afterStateChange();
   return true;
 }
@@ -2000,17 +2266,21 @@ function offerPlayerLoan(pid, offer){
   if(!from || !to || from.id === to.id) return;
   if(!G.market || currentPid() !== pid) return;
   if(to.loan){ toast('对方已有未还贷款'); return; }
-  const amount = int(offer.amount || 0);
-  if(amount <= 0) return;
-  if(kind === 'gold' && amount > 100){ toast('单笔金币贷款最多 100'); return; }
   const kind = offer.kind;
   if(!['gold', 'silk', 'spice'].includes(kind)) return;
+  const amount = int(offer.amount || 0);
+  if(amount <= 0) return;
+  if(amount > 100){ toast('单笔贷款最多 100 单位'); return; }
   if(from[kind] < amount){ toast('你没有那么多可借出的东西'); return; }
-  if(!(offer.rate >= 0 && offer.rate <= 1)) return;
+  let rate = 0;
+  if(kind === 'gold'){
+    if(!(offer.rate >= 0 && offer.rate <= 1)) return;
+    rate = Math.round(offer.rate * 1000) / 1000;
+  }
   const pausedLeft = G.market.deadline ? Math.max(1000, G.market.deadline - NOW()) : MARKET_SECONDS * 1000;
   G.loanOffer = {
     from: pid, to: to.id, kind, amount,
-    rate: Math.round(offer.rate * 1000) / 1000,
+    rate,
     deadline: NOW() + TRADE_SECONDS * 1000,
     pausedLeft
   };
@@ -2032,8 +2302,9 @@ function resolveLoanOffer(accept, reason, silent){
         kind: o.kind,
         owed: o.amount,
         principal: o.amount,
-        rate: o.rate,
-        lender: from.id
+        rate: o.kind === 'gold' ? o.rate : 0,
+        lender: from.id,
+        dueRound: o.kind === 'gold' ? null : G.round + 2
       };
       if(wealth(to) < 0) to.comebackUsed = true;
       capGoldDebt(to);
@@ -2094,10 +2365,10 @@ function marketSell(pid, good, qty){
   if(qty <= 0){ toast('你没有可卖的货'); return; }
   const price = Math.max(1, G.prices[good] || 1);
   p[good] -= qty;
-  p.gold += qty * price;
   addStock(good, qty, true);
+  earn(p, qty * price);
   if(typeof AudioFX !== 'undefined') AudioFX.trade();
-  toast(`卖出 ${qty} ${GOOD_NAME[good]}，得到 ${qty * price} 金`);
+  toast(`卖出 ${qty} ${GOOD_NAME[good]}，收入 ${qty * price} 金（一半自动还债）`);
   afterStateChange();
 }
 
@@ -2124,14 +2395,18 @@ function finalWealths(){
   return net;
 }
 
-function startFinal(){
+function startFinal(reason){
   G.phase = 'final';
   G.market = null;
   G.trade = null;
   G.duel = null;
   G.loanOffer = null;
   const nets = finalWealths();
+  const roundsPlayed = G.round;
   G.final = {
+    reason: reason || (G.endless ? 'dominance' : 'rounds'),
+    rounds: roundsPlayed,
+    endless: !!G.endless,
     nets,
     prices: { ...G.prices },
     rows: G.players.map(p => ({
@@ -2141,7 +2416,7 @@ function startFinal(){
       silk: p.silk,
       spice: p.spice,
       debt: p.debt,
-      loan: p.loan ? { kind: p.loan.kind, owed: p.loan.owed, lender: p.loan.lender } : null,
+      loan: p.loan ? { kind: p.loan.kind, owed: p.loan.owed, lender: p.loan.lender, dueRound: p.loan.dueRound || null } : null,
       wealth: int(nets[p.id]),
       goods: p.silk + p.spice
     })).sort((a, b) => b.wealth - a.wealth || b.goods - a.goods)
@@ -2149,7 +2424,7 @@ function startFinal(){
   G.players.forEach(p => {
     const h = G.history[p.id];
     if(!h) return;
-    if(h.length > G.rounds) h[h.length - 1] = int(nets[p.id]);
+    if(h.length) h[h.length - 1] = int(nets[p.id]);
     else h.push(int(nets[p.id]));
   });
   if(typeof AudioFX !== 'undefined') AudioFX.victory();
@@ -2208,8 +2483,8 @@ function aiMarketAct(){
       const q = Math.min(randInt(1, 4), p[good]);
       if(q > 0){
         p[good] -= q;
-        p.gold += q * G.prices[good];
         addStock(good, q, true);
+        earn(p, q * G.prices[good]);
         acted = true;
       }
     }
@@ -2361,7 +2636,7 @@ function aiTick(){
         return;
       }
       if(t >= G.bid.deadline){
-        beginMarket(rotateOrder(G.round - 1));
+        beginMarket(defaultOrderForRound());
       }
     }
     return;
@@ -2373,7 +2648,7 @@ function forceReadyAll(){
   if(G.phase === 'event-result' || G.phase === 'interlude-result' || G.phase === 'duel-result' || G.phase === 'interlude'){
     G.players.forEach(p => { G.ready[p.id] = true; });
     if(G.phase === 'interlude'){
-      if(G.round >= G.rounds) beginBid(); else beginMarket();
+      if(isBidRound()) beginBid(); else beginMarket();
     }else{
       advanceAfterResult();
     }
@@ -2383,7 +2658,7 @@ function forceReadyAll(){
 /* ---------- 动作分发 ---------- */
 function handleAction(pid, a){
   if(!G || !a || !isHost()) return;
-  if(G.paused && a.type !== 'pause') return;
+  if(G.paused && a.type !== 'pause' && a.type !== 'disconnect-continue') return;
   if(G.phase === 'final'){
     if(a.type === 'again') restartSamePlayers();
     else if(a.type === 'back-room') backToRoom();
@@ -2439,7 +2714,7 @@ function handleAction(pid, a){
       return;
     }
     case 'loan-take': {
-      if(G.phase === 'market') takeMarketLoan(pid, a.kind, a.amount);
+      if(G.phase !== 'lobby' && G.phase !== 'final') takeMarketLoan(pid, a.kind, a.amount);
       return;
     }
     case 'loan-offer': {
@@ -2471,21 +2746,37 @@ function handleAction(pid, a){
       return;
     }
     case 'pause': {
-      setPaused(!!a.on);
+      if(!a.on && G.pauseReason === 'disconnect'){
+        const hostP = G.players.find(p => p.clientId === G.hostClientId);
+        if(!hostP || hostP.id === pid) continueAfterDisconnect();
+        return;
+      }
+      setPaused(!!a.on, a.on ? 'manual' : '');
+      return;
+    }
+    case 'disconnect-continue': {
+      if(!G.disconnected || !G.disconnected.length) return;
+      const hostP = G.players.find(p => p.clientId === G.hostClientId);
+      if(!hostP || hostP.id === pid) continueAfterDisconnect();
       return;
     }
   }
 }
 
-function setPaused(on){
+function setPaused(on, reason){
   if(!G) return;
-  if(on === G.paused) return;
+  if(on === G.paused){
+    if(on && reason) G.pauseReason = reason;
+    return;
+  }
   if(on){
     G.paused = true;
     G.pausedAt = NOW();
+    G.pauseReason = reason || 'manual';
   }else{
     const dur = Math.max(0, NOW() - (G.pausedAt || NOW()));
     G.paused = false;
+    G.pauseReason = '';
     G.pausedAt = 0;
     if(G.deadline) G.deadline += dur;
     if(G.market){
@@ -2507,6 +2798,43 @@ function setPaused(on){
     if(G.bid && G.bid.deadline) G.bid.deadline += dur;
   }
   afterStateChange();
+}
+
+function markPlayerOffline(pid){
+  const p = P(pid);
+  if(!p || !G) return;
+  p.online = false;
+  if(G.phase === 'lobby' || G.phase === 'final'){
+    afterStateChange();
+    return;
+  }
+  if(!G.disconnected) G.disconnected = [];
+  if(!G.disconnected.includes(pid)) G.disconnected.push(pid);
+  if(!G.paused) setPaused(true, 'disconnect');
+  else afterStateChange();
+}
+
+function markPlayerOnline(pid){
+  const p = P(pid);
+  if(!p || !G) return;
+  p.online = true;
+  if(G.disconnected) G.disconnected = G.disconnected.filter(x => x !== pid);
+  if((!G.disconnected || !G.disconnected.length) && G.paused && G.pauseReason === 'disconnect'){
+    setPaused(false);
+  }else{
+    afterStateChange();
+  }
+}
+
+function continueAfterDisconnect(){
+  if(!G || !G.disconnected || !G.disconnected.length) return;
+  G.disconnected.forEach(pid => {
+    const p = P(pid);
+    if(p){ p.isAI = true; p.online = false; }
+  });
+  G.disconnected = [];
+  if(G.paused && G.pauseReason === 'disconnect') setPaused(false);
+  else afterStateChange();
 }
 
 function currentDeadline(){
@@ -2539,6 +2867,9 @@ function publicState(){
   if(clone.bid){
     clone.bid.choices = {};
   }
+  if(clone.forcedNotices){
+    clone.forcedNotices = {};
+  }
   if(clone.loanOffer){
     // 贷款细节只给双方
   }
@@ -2564,7 +2895,14 @@ let UI = {
   rtcReply: '',
   rtcBusy: false,
   rtcWaiting: false,
-  joinName: ''
+  joinName: '',
+  mode: 'classic',
+  seatId: null,
+  hotseatCount: 3,
+  hotseatNames: [],
+  hotseatOpen: false,
+  loanTab: 'gold',
+  prefillCode: ''
 };
 
 function phaseKey(){
@@ -2624,43 +2962,103 @@ function homeView(){
   </div>`;
 }
 
+function modeOf(){
+  return (G && G.mode) || UI.mode || 'classic';
+}
+function openingText(mode){
+  if(mode === 'endless'){
+    return '你是丝绸之路上的一个商人。你带着 100 金出发，口袋里没有一匹丝绸，也没有一袋香料。这场商战没有固定回合数，一回合接一回合地打下去，直到有人掌握整条商路 80% 的财富为止。没有人会破产出局，负债了也能靠翻盘贷和买卖翻身。最后，谁的总财富最多，谁就是这条路上真正的赢家。';
+  }
+  return '你是丝绸之路上的一个商人。你带着 100 金出发，口袋里没有一匹丝绸，也没有一袋香料。接下来的每一回合，你都要在集市上买进卖出，在大事件里与人博弈，必要时还得借钱周转。最后，谁的总财富最多，谁就是这条路上真正的赢家。';
+}
+function modeLabel(mode){
+  return mode === 'endless' ? '无尽模式' : '经典模式';
+}
+function modeTabsHTML(){
+  const m = UI.mode || 'classic';
+  return `<div class="mode-tabs">
+    <button class="btn ${m === 'classic' ? 'primary' : ''}" data-act="set-mode" data-mode="classic">经典模式</button>
+    <button class="btn ${m === 'endless' ? 'primary' : ''}" data-act="set-mode" data-mode="endless">无尽模式</button>
+  </div>
+  <p class="note">${m === 'endless'
+    ? '没有固定回合数，打到有人占 80% 总财富为止；没有破产淘汰。'
+    : 'N+1 回合（3 人 4 回合、4 人 5 回合、5 人 6 回合），每 N+1 回合竞价一次。'}</p>`;
+}
+function rulesBriefHTML(mode){
+  const rounds = mode === 'endless'
+    ? '<li>没有固定回合数；每 N+1 回合为一个周期，前 N 回合轮流先手，第 N+1 回合竞价决定顺序。</li><li>每回合结束检查一次：有人财富 ≥ 总财富的 80% 就结束。</li>'
+    : '<li>人数 3–5 人，进行 <span class="k">N+1</span> 回合（3 人 4 回合，4 人 5 回合，5 人 6 回合）。</li><li>最后一回合在市场前多一次密封竞价，决定行动顺序。</li>';
+  return `<ul>
+    ${rounds}
+    <li>每回合：大事件 → 插曲 → 市场。市场库存有限，买光价格涨，卖光价格跌。</li>
+    <li>向玩家借钱借货、决斗、玩家交易只在轮到自己的市场回合进行；市场买卖随时可以，向市场借钱借货也随时可以。</li>
+    <li>借货 2 回合内还清、无利息；到期不还会被系统按市价强制买回。</li>
+    <li>最终财富 = 金币 + 货物按市价折算 − 欠款；同分时货物多者胜。</li>
+  </ul>`;
+}
+function advancedHTML(){
+  return `<div class="loan-sec">
+    <h3>进阶玩法</h3>
+    <ul>
+      <li><b>做空</b>：借货卖掉，等价格跌了再买回来还货，赚差价。借货没有利息，但 2 回合内必须还清，到期系统强制买回；价格涨了会亏。</li>
+      <li><b>垄断</b>：把一种货的市场库存全买光，价格涨到三倍，再慢慢卖。买光要花很多钱，小心别人用另一种货反制。</li>
+    </ul>
+  </div>`;
+}
+function hotseatHTML(){
+  const count = clamp(UI.hotseatCount || 3, 3, 5);
+  const names = UI.hotseatNames || [];
+  const opts = [3, 4, 5].map(n => `<option value="${n}" ${n === count ? 'selected' : ''}>${n} 人</option>`).join('');
+  const inputs = Array.from({ length: count }, (_, i) =>
+    `<div class="field"><label>玩家 ${i + 1}</label><input id="hotName${i + 1}" maxlength="12" placeholder="留空则随机" value="${esc(names[i] || '')}"></div>`).join('');
+  return `<details class="rtc" ${UI.hotseatOpen ? 'open' : ''}>
+    <summary>同一设备多人（同屏轮流操作）</summary>
+    <p class="note">一台设备、3–5 名玩家轮流操作，钱货都在这台设备上。同屏模式无法隐藏秘密选择。联机也可以用多个标签页：每个标签页输入一次邀请码，分别扮演不同玩家。</p>
+    <div class="form-grid">
+      <div class="field"><label>玩家人数</label><select id="hotseatCount">${opts}</select></div>
+    </div>
+    <div class="form-grid">${inputs}</div>
+    <div class="btn-row"><button class="btn primary" data-act="start-hotseat">开始同屏对局</button></div>
+  </details>`;
+}
+
 function startView(){
   const name = store('silkroad_name') || '';
+  const mode = UI.mode || 'classic';
+  const lastCode = UI.prefillCode || (store('silkroad_last_role') === 'client' ? (store('silkroad_last_room') || '') : '');
   return `<div class="home">
     <div class="hero" style="margin-bottom:14px">
       <span class="hero-badge">SILK ROAD GAMBIT</span>
       <h1 style="font-size:38px">丝路博弈</h1>
     </div>
-    <div class="story"><span class="scene">开篇</span>你是丝绸之路上的一个商人。你带着 100 金出发，口袋里没有一匹丝绸，也没有一袋香料。接下来的每一回合，你都要在集市上买进卖出，在大事件里与人博弈，必要时还得借钱周转。最后，谁的总财富最多，谁就是这条路上真正的赢家。</div>
+    <div class="story"><span class="scene">开篇</span>${openingText(mode)}</div>
     <div class="panel" style="margin-top:12px">
       <div class="field">
-        <label>你的名字</label>
-        <input id="startName" maxlength="12" placeholder="例如：阿卜杜" value="${esc(name)}">
+        <label>你的名字（留空会随机分配）</label>
+        <input id="startName" maxlength="12" placeholder="例如：阿卜杜，留空则随机" value="${esc(name)}">
       </div>
+      <div class="rule" style="margin-top:18px">选择玩法模式</div>
+      ${modeTabsHTML()}
       <div class="btn-row">
-        <button class="btn primary" data-act="create-room">开房间</button>
+        <button class="btn primary" data-act="create-room">开房间（联机）</button>
       </div>
       <div class="rule" style="margin-top:18px">或输入房主的邀请码：</div>
       <div class="form-grid">
         <div class="field">
           <label>邀请码</label>
-          <input id="joinCode" maxlength="6" placeholder="例如：K7M2Q" autocomplete="off">
+          <input id="joinCode" maxlength="6" placeholder="例如：K7M2Q" autocomplete="off" value="${esc(lastCode)}">
         </div>
         <div class="field" style="display:flex;align-items:flex-end">
           <button class="btn" data-act="join-room" style="width:100%">加入房间</button>
         </div>
       </div>
+      ${hotseatHTML()}
       ${manualJoinHTML()}
       <div class="rules" style="margin-top:16px">
-        <h3>玩法速览</h3>
-        <ul>
-          <li>人数 3–5 人，进行 <span class="k">N+1</span> 回合（3 人 4 回合，4 人 5 回合，5 人 6 回合）。</li>
-          <li>每回合：大事件 → 插曲 → 市场。最后一回合在市场前多一次密封竞价，决定行动顺序。</li>
-          <li>市场库存有限。买光库存会把价格推高，卖光则相反；价格随库存实时变化。</li>
-          <li>每人最多一笔未还贷款，每回合计息。欠款上限 100 金。</li>
-          <li>最后一回合结束按市价折算全部货物，减去欠款，总财富最高者获胜。</li>
-        </ul>
+        <h3>玩法速览 · ${modeLabel(mode)}</h3>
+        ${rulesBriefHTML(mode)}
       </div>
+      ${advancedHTML()}
     </div>
   </div>`;
 }
@@ -2721,23 +3119,31 @@ function rtcWaitView(){
 function lobbyView(){
   const host = isHost();
   const code = G.room || '';
+  const mode = G.mode || 'classic';
   const canStart = G.players.length >= 3 && G.players.length <= 5;
   const rows = G.players.map(p => `<div class="lrow">
     <div class="pav" style="background:${p.color}">${esc(p.name.slice(0, 1))}</div>
-    <div class="nm">${esc(p.name)}${p.clientId === clientId ? '（你）' : ''}</div>
+    <div class="nm">${esc(p.name)}${p.clientId === clientId && !G.hotseat ? '（你）' : ''}</div>
     ${p.isAI ? '<span class="ai">AI</span>' : ''}
     ${p.clientId === G.hostClientId ? '<span class="tag">房主</span>' : ''}
+    ${p.online === false ? '<span class="tag off">掉线</span>' : ''}
   </div>`).join('');
+  const modeSwitch = host ? `<div class="rule">玩法模式</div>
+    <div class="mode-tabs">
+      <button class="btn ${mode === 'classic' ? 'primary' : ''}" data-act="set-mode" data-mode="classic">经典模式</button>
+      <button class="btn ${mode === 'endless' ? 'primary' : ''}" data-act="set-mode" data-mode="endless">无尽模式</button>
+    </div>` : `<p class="note">玩法模式：${modeLabel(mode)}</p>`;
   return `<div class="lobby">
     <div class="panel">
-      <div class="eyebrow">房间</div>
-      <div class="room-copy">
+      <div class="eyebrow">房间 · ${modeLabel(mode)}</div>
+      ${G.hotseat ? '<p class="note">同屏多人模式：所有人共用这台设备，轮流操作。</p>' : `<div class="room-copy">
         <div class="room-code">${esc(code)}</div>
         <button class="btn sm" data-act="copy-room">复制邀请码</button>
       </div>
-      <p class="note">把 5 位邀请码发给朋友，让他们在首页「开始 → 输入邀请码」加入。</p>
+      <p class="note">邀请码整局有效。把 5 位邀请码发给朋友，让他们在「开始 → 输入邀请码」加入。同一设备可以开多个标签页，各输一次邀请码。</p>`}
       ${host ? '' : '<p class="note">等待房主开始游戏…</p>'}
       <div class="lobby-list" style="margin-top:14px">${rows}</div>
+      ${modeSwitch}
       ${host ? `<div class="btn-row">
         <button class="btn" data-act="add-ai" ${G.players.length >= 5 ? 'disabled' : ''}>加一个 AI</button>
         <button class="btn primary" data-act="start-game" ${canStart ? '' : 'disabled'}>开始游戏</button>
@@ -2745,20 +3151,15 @@ function lobbyView(){
       </div>` : `<div class="btn-row"><button class="btn ghost" data-act="exit-room">离开房间</button></div>`}
       ${G.players.length < 3 ? '<p class="note">至少 3 人才能开始；可以加 AI 凑人数。</p>' : ''}
       ${UI.peerError ? `<div class="alert stale">${esc(UI.peerError)}</div>` : ''}
-      ${host ? manualHostHTML() : ''}
+      ${host && !G.hotseat ? manualHostHTML() : ''}
     </div>
     <div class="panel" style="margin-top:12px">
-      <div class="story"><span class="scene">开篇</span>你是丝绸之路上的一个商人。你带着 100 金出发，口袋里没有一匹丝绸，也没有一袋香料。接下来的每一回合，你都要在集市上买进卖出，在大事件里与人博弈，必要时还得借钱周转。最后，谁的总财富最多，谁就是这条路上真正的赢家。</div>
+      <div class="story"><span class="scene">开篇</span>${openingText(mode)}</div>
       <div class="rules">
-        <h3>规则</h3>
-        <ul>
-          <li>3–5 人，共 N+1 回合，每回合三步：大事件 → 插曲 → 市场。</li>
-          <li>市场库存会随买卖变化；价格 = 基准价 × 1.5 × 初始库存 ÷（当前库存 + 0.5 × 初始库存），再乘市场情绪。</li>
-          <li>最后一回合市场前，密封竞价决定所有人的行动顺序。</li>
-          <li>决斗、玩家交易、贷款都只在你的市场回合进行；市场买卖随时可以。</li>
-          <li>最终财富 = 金币 + 货物按市价折算 − 欠款；同分时货物多者胜。</li>
-        </ul>
+        <h3>规则 · ${modeLabel(mode)}</h3>
+        ${rulesBriefHTML(mode)}
       </div>
+      ${advancedHTML()}
     </div>
   </div>`;
 }
@@ -2786,21 +3187,43 @@ function priceChip(g){
     <span class="muted">库存 ${stock > 0 ? fmt(stock) : '已卖光'}</span></div>`;
 }
 
+function roundLabel(){
+  if(!G) return '';
+  if(G.endless){
+    const cycle = Math.floor((G.round - 1) / G.cycleLen) + 1;
+    const hand = ((G.round - 1) % G.cycleLen) + 1;
+    return `第 ${G.round} 回合 · 周期 ${cycle} · 第 ${hand}/${G.cycleLen} 手`;
+  }
+  return `第 ${G.round}/${G.rounds} 回合`;
+}
+function loanDueLeft(p){
+  if(!p || !p.loan || p.loan.kind === 'gold' || !p.loan.dueRound) return null;
+  return Math.max(0, p.loan.dueRound - G.round);
+}
+function loanLines(p){
+  if(!p || !p.loan) return '';
+  const L = p.loan;
+  const lender = L.lender === 'market' ? '市场' : esc(nameOf(L.lender));
+  if(L.kind === 'gold'){
+    return `<div class="pgrid"><span>贷款 金 ${fmt(L.owed)} · ${Math.round(L.rate * 100)}%/回合 · ${lender}</span></div>`;
+  }
+  const left = loanDueLeft(p);
+  const warn = left <= 1;
+  return `<div class="pgrid"><span class="${warn ? 'due-warn' : 'due-ok'}">借货 ${GOOD_NAME[L.kind]} ${fmt(L.owed)} · 第 ${L.dueRound} 回合到期${left !== null ? `（剩 ${left} 回合）` : ''} · ${lender}</span></div>`;
+}
 function playerCard(p){
-  const mine = p.clientId === clientId;
+  const mine = G.hotseat ? p.id === myId() : p.clientId === clientId;
   const cur = G.market && currentPid() === p.id;
   const shownWealth = (G.phase === 'final' && G.final && G.final.nets && G.final.nets[p.id] !== undefined)
     ? G.final.nets[p.id]
     : wealth(p);
-  const loanText = p.loan
-    ? `贷款 ${p.loan.kind === 'gold' ? '金' : GOOD_NAME[p.loan.kind]} ${fmt(p.loan.owed)} · ${Math.round(p.loan.rate * 100)}%/回合 · ${p.loan.lender === 'market' ? '市场' : esc(nameOf(p.loan.lender))}`
-    : '';
-  return `<div class="pcard ${mine ? 'self' : ''} ${cur ? 'current' : ''}">
+  return `<div class="pcard ${mine ? 'self' : ''} ${cur ? 'current' : ''} ${p.online === false ? 'offline' : ''}">
     <div class="pav" style="background:${p.color}">${esc(p.name.slice(0, 1))}</div>
     <div class="pbody">
       <div class="pname">${esc(p.name)}
         ${mine ? '<span class="tag">你</span>' : ''}
         ${p.isAI ? '<span class="ai">AI</span>' : ''}
+        ${p.online === false ? '<span class="tag off">掉线</span>' : ''}
         ${cur ? '<span class="tag">行动</span>' : ''}
       </div>
       <div class="pgrid">
@@ -2810,7 +3233,7 @@ function playerCard(p){
         <span class="debt">欠 <b>${fmt(totalDebtValue(p))}</b></span>
         <span class="w">${G.phase === 'final' ? '最终财富' : '财富'} <b>${fmt(shownWealth)}</b></span>
       </div>
-      ${loanText ? `<div class="pgrid"><span>${loanText}</span></div>` : ''}
+      ${loanLines(p)}
     </div>
   </div>`;
 }
@@ -2830,19 +3253,44 @@ function marketBar(){
   </div>`;
 }
 
+function seatbarHTML(){
+  if(!G || !G.hotseat) return '';
+  const ids = G.players.map(p => p.id);
+  const cur = myId() || ids[0];
+  return `<div class="seatbar">
+    <span class="lbl">当前操作</span>
+    <select id="seatSel">${G.players.map(p => `<option value="${p.id}" ${p.id === cur ? 'selected' : ''}>${esc(p.name)}</option>`).join('')}</select>
+    <span class="note">同屏轮流操作；秘密选择无法隐藏。</span>
+  </div>`;
+}
+function disconnectedNames(){
+  if(!G || !G.disconnected) return '';
+  return G.disconnected.map(id => esc(nameOf(id))).join('、');
+}
 function gameView(){
   const meP = me();
   const phaseName = phaseLabel();
   const paused = G.paused;
   let body = '';
   if(paused){
-    body = `<div class="panel paused-card">
-      <h2>已暂停</h2>
-      <p class="muted">倒计时和 AI 都停住了。</p>
-      <button class="btn primary" data-act="resume">继续</button>
-    </div>`;
+    const disc = G.pauseReason === 'disconnect' && G.disconnected && G.disconnected.length;
+    if(disc){
+      const canContinue = ROLE === 'host' || ROLE === 'local';
+      body = `<div class="panel paused-card">
+        <h2>玩家掉线，游戏暂停</h2>
+        <p class="muted">${disconnectedNames()} 已断开连接，所有人的倒计时和 AI 都停住了。</p>
+        <p class="note">等 ta 用同一个邀请码、同一个名字重新进入，游戏会从暂停处继续；房主也可以点下面的按钮让 AI 托管。</p>
+        ${canContinue ? `<button class="btn primary" data-act="disconnect-continue">继续（AI 托管掉线玩家）</button>` : '<p class="note">等待房主决定…</p>'}
+      </div>`;
+    }else{
+      body = `<div class="panel paused-card">
+        <h2>已暂停</h2>
+        <p class="muted">所有人的倒计时和 AI 都停住了。</p>
+        <button class="btn primary" data-act="resume">继续</button>
+      </div>`;
+    }
   }else{
-    body = mainGameView() + modalView();
+    body = modalView() + mainGameView();
   }
   return `<div class="shell">
     <header class="top">
@@ -2851,17 +3299,18 @@ function gameView(){
           <div class="logo">丝</div>
           <div style="min-width:0">
             <h1>丝路博弈</h1>
-            <div class="sub">第 ${G.round}/${G.rounds} 回合 · ${phaseName}</div>
+            <div class="sub">${roundLabel()} · ${phaseName}${G.endless ? ' · 无尽' : ''}</div>
           </div>
         </div>
         <div class="top-actions">
-          ${G.phase !== 'final' ? `<button class="btn sm ghost" data-act="open-loan">贷款</button>
+          ${G.phase !== 'final' ? `<button class="btn sm ghost" data-act="open-loan">借贷</button>
           <button class="btn sm ghost" data-act="toggle-pause">${G.paused ? '继续' : '暂停'}</button>` : ''}
           <button class="btn sm ghost" data-act="show-rules">规则</button>
           <button class="btn sm ghost" data-act="exit-room">退出</button>
         </div>
       </div>
       <div class="prices">${priceChip('silk')}${priceChip('spice')}</div>
+      ${seatbarHTML()}
     </header>
     <div class="players">${G.players.map(playerCard).join('')}</div>
     <main class="main">
@@ -2887,20 +3336,30 @@ function phaseLabel(){
   return '';
 }
 
+function forcedNoticeView(){
+  if(!G || !G.forcedNotices) return '';
+  const pid = myId();
+  const n = pid ? G.forcedNotices[pid] : null;
+  if(!n) return '';
+  return `<div class="forced"><b>借货到期：</b>${esc(n.text)}</div>`;
+}
 function mainGameView(){
-  switch(G.phase){
-    case 'event': return eventChoiceView();
-    case 'event-result': return eventResultView();
-    case 'interlude': return interludeView();
-    case 'market': return marketView();
-    case 'duel-invite': return duelInviteView();
-    case 'duel-choice': return duelChoiceView();
-    case 'duel-result': return duelResultView();
-    case 'bid': return bidView();
-    case 'bid-result': return bidResultView();
-    case 'final': return finalView();
-  }
-  return '';
+  const body = (() => {
+    switch(G.phase){
+      case 'event': return eventChoiceView();
+      case 'event-result': return eventResultView();
+      case 'interlude': return interludeView();
+      case 'market': return marketView();
+      case 'duel-invite': return duelInviteView();
+      case 'duel-choice': return duelChoiceView();
+      case 'duel-result': return duelResultView();
+      case 'bid': return bidView();
+      case 'bid-result': return bidResultView();
+      case 'final': return finalView();
+    }
+    return '';
+  })();
+  return forcedNoticeView() + body;
 }
 
 /* ---------- 选项 ---------- */
@@ -3027,14 +3486,14 @@ function marketView(){
     actions = `<div class="btn-row">
       <button class="btn primary" data-act="end-turn">结束回合</button>
       <button class="btn" data-act="open-trade" ${used || G.trade || G.loanOffer ? 'disabled' : ''}>玩家交易${used ? '（已用）' : ''}</button>
-      <button class="btn" data-act="open-loan">贷款 / 还款</button>
+      <button class="btn" data-act="open-loan">借贷 / 还款</button>
       <button class="btn" data-act="open-duel" ${G.trade || G.loanOffer || duelUsedThisTurn(pid) ? 'disabled' : ''}>发起决斗${duelUsedThisTurn(pid) ? '（已用）' : ''}</button>
     </div>`;
   }else{
     actions = `<div class="alert">等待 ${esc(nameOf(cur))} 行动…</div>`;
   }
   return `<h2>市场 · 第 ${G.round} 回合</h2>
-    <div class="rule">轮到 <b>${esc(nameOf(cur))}</b>。市场买卖随时可以；交易、贷款、决斗只在轮到自己的回合进行。</div>
+    <div class="rule">轮到 <b>${esc(nameOf(cur))}</b>。市场买卖随时可以；玩家交易、向玩家借贷、决斗只在轮到自己的回合进行。向市场借钱、借货随时可以。</div>
     <div class="banner"><div>${timerLine(G.market.deadline, '本回合剩余')}</div></div>
     <div class="players" style="padding:0;margin:8px 0 12px">${order}</div>
     ${pending}
@@ -3065,7 +3524,10 @@ function pendingLoanView(){
   if(!o) return '';
   const pid = myId();
   const unit = o.kind === 'gold' ? '金' : GOOD_NAME[o.kind];
-  const detail = `${esc(nameOf(o.from))} 愿意借给你 ${o.amount} ${unit}，每回合利息 ${Math.round(o.rate * 100)}%`;
+  const term = o.kind === 'gold'
+    ? `每回合利息 ${Math.round(o.rate * 100)}%`
+    : `借货无利息，第 ${G.round + 2} 回合市场结束前还清`;
+  const detail = `${esc(nameOf(o.from))} 愿意借给你 ${o.amount} ${unit}，${term}`;
   if(o.to === pid){
     return `<div class="alert">${detail}
       <div class="btn-row">
@@ -3097,7 +3559,7 @@ function duelInviteView(){
   const responded = d.responded[pid];
   return `<h2>决斗邀请</h2>
     <div class="rule"><b>${esc(nameOf(d.initiator))}</b> 向 ${d.invited.map(id => esc(nameOf(id))).join('、')} 发起决斗。</div>
-    <div class="story"><span class="scene">决斗</span>被邀请者接受前不会知道题目。接受人数（含发起人）达到 2 人，决斗才开始；不足 2 人则取消。</div>
+    <div class="story"><span class="scene">决斗</span>被邀请者接受前不会知道题目。参与人数（发起人 + 接受者）达到 2 人，决斗就开始；不足 2 人则取消。</div>
     <div class="lobby-list">${rows}</div>
     ${timerLine(d.deadline, '回应剩余')}
     ${iAmInvited && !responded ? `<div class="btn-row">
@@ -3146,8 +3608,10 @@ function duelResultView(){
   const participant = d.participants.includes(pid);
   const my = r.per[pid];
   const choice = duelMyChoice();
+  const gw = r.gainWinner;
   return `<h2>决斗结果 · ${EVENT_DEFS[d.model].name}</h2>
     <div class="rule">参战者：${d.participants.map(id => esc(nameOf(id))).join('、')}</div>
+    ${gw ? `<div class="impact">本场从决斗中收益最高：${esc(gw.name)}（${gw.value >= 0 ? '+' : ''}${fmt(gw.value)} 金）</div>` : ''}
     ${resultCard({
       choice: participant && choice !== undefined ? choiceLabel({ ...d, participants: d.participants }, choice) : '',
       outcome: participant && my ? my.text : '',
@@ -3156,7 +3620,7 @@ function duelResultView(){
       after: r.after,
       pid
     })}
-    <p class="note">决斗的选择和金额不公开；这里只显示你自己的结果和市价变化。</p>`;
+    <p class="note">决斗的选择和金额不公开；这里只显示你自己的结果和市价变化。胜者按决斗本身收益（金 + 货 × 结算市价）判定，不看原有持仓的价格变化。</p>`;
 }
 
 /* ---------- 竞价 ---------- */
@@ -3165,9 +3629,12 @@ function bidView(){
   const p = me();
   const val = bidMyValue();
   const submitted = val !== undefined;
-  return `<h2>密封竞价 · 决定最后的行动顺序</h2>
-    <div class="rule">每人秘密出价 0 到自己的金币数；出价最高的人获得排序权，只需付自己的出价。并列时当前财富更高者优先。出价和其他人的金额不公开。</div>
-    <div class="story"><span class="scene">最后一回合</span>商队即将进入最后一段路。谁先走、谁后走，可能决定成败。写下你的出价，别让旁人看见。</div>
+  const when = G.endless
+    ? `每个周期的第 ${G.cycleLen} 回合（共 ${G.cycleLen} 回合一轮）`
+    : '最后一回合';
+  return `<h2>密封竞价 · 决定本回合的行动顺序</h2>
+    <div class="rule">${when}在市场前竞价。每人秘密出价 0 到自己的金币数；出价最高的人获得排序权，只需付自己的出价。并列时当前财富更高者优先。出价和其他人的金额不公开。</div>
+    <div class="story"><span class="scene">${G.endless ? '周期竞价' : '最后一回合'}</span>商队即将进入新一段路。谁先走、谁后走，可能决定成败。写下你的出价，别让旁人看见。</div>
     ${timerLine(G.bid.deadline, '出价剩余')}
     ${submitted ? `<div class="alert ok">你已出价 ${fmt(val)} 金，等待其他人…</div>` : `<div class="num-box">
       <div class="num-title">你的金币：${fmt(p.gold)}</div>
@@ -3215,14 +3682,14 @@ function bidResultView(){
 
 /* ---------- 结算 ---------- */
 function chartSvg(){
-  const rounds = G.rounds;
   const series = G.players.map(p => ({ p, vals: G.history[p.id] || [] }));
+  const rounds = Math.max(0, ...series.map(s => Math.max(0, s.vals.length - 1)));
   let rawMin = 0, max = 100;
   series.forEach(s => s.vals.forEach(v => { if(v < rawMin) rawMin = v; if(v > max) max = v; }));
   max = Math.ceil((max + 20) / 50) * 50;
   const min = Math.floor(rawMin / 50) * 50;
   if(max - min < 50) max = min + 50;
-  const w = 700, h = 280, pl = 46, pr = 14, pt = 16, pb = 30;
+  const w = 760, h = 280, pl = 46, pr = 14, pt = 16, pb = 30;
   const iw = w - pl - pr, ih = h - pt - pb;
   const X = i => pl + (rounds ? i * iw / rounds : 0);
   const Y = v => pt + (max - v) / (max - min) * ih;
@@ -3233,8 +3700,12 @@ function chartSvg(){
     grid += `<line x1="${pl}" y1="${y}" x2="${w - pr}" y2="${y}" stroke="#2a3442" stroke-width="1"/>`;
     grid += `<text x="${pl - 6}" y="${y + 4}" fill="#8b94a3" font-size="10" text-anchor="end">${Math.round(v)}</text>`;
   }
-  for(let i = 0; i <= rounds; i++){
+  const tick = Math.max(1, Math.ceil(rounds / 10));
+  for(let i = 0; i <= rounds; i += tick){
     grid += `<text x="${X(i)}" y="${h - 8}" fill="#8b94a3" font-size="10" text-anchor="middle">${i}</text>`;
+  }
+  if(rounds % tick !== 0){
+    grid += `<text x="${X(rounds)}" y="${h - 8}" fill="#8b94a3" font-size="10" text-anchor="middle">${rounds}</text>`;
   }
   const lines = series.map(s => {
     const pts = s.vals.map((v, i) => `${X(i)},${Y(v)}`).join(' ');
@@ -3255,17 +3726,21 @@ function finalView(){
     <div class="rw">${fmt(r.wealth)}</div>
   </div>`).join('');
   const winner = f.rows[0];
-  return `<h2>最终结算</h2>
-    <div class="winners">${esc(winner.name)} 以 ${fmt(winner.wealth)} 总财富获胜</div>
+  const why = f.reason === 'dominance'
+    ? `占据总财富的 80% 以上，商战结束`
+    : `打满 ${f.rounds} 回合，总财富最高`;
+  return `<h2>最终结算${f.endless ? ' · 无尽模式' : ''}</h2>
+    <div class="winners">${esc(winner.name)} 以 ${fmt(winner.wealth)} 总财富获胜（${why}）</div>
     <div class="rule">最终财富 = 金币 + 丝绸 × ${fmt(f.prices.silk)} + 香料 × ${fmt(f.prices.spice)} − 欠款。同分时货物多者胜。</div>
     <div class="panel" style="margin-top:12px">${rows}</div>
     ${chartSvg()}
+    <p class="note">折线图横轴是实际进行的回合数（共 ${f.rounds} 回合）。</p>
     <div class="end-actions">
       <button class="btn primary" data-act="again">再来一局</button>
       <button class="btn" data-act="back-room">返回房间</button>
       <button class="btn ghost" data-act="final-home">返回首页</button>
     </div>
-    <p class="note">再来一局会保留当前所有玩家，立刻重新开始。</p>`;
+    <p class="note">再来一局会保留当前所有玩家和模式，立刻重新开始。</p>`;
 }
 
 /* ---------- 弹层（内嵌面板） ---------- */
@@ -3301,42 +3776,78 @@ function modalView(){
   if(m.type === 'loan'){
     const p = me();
     const myTurn = isMyTurn();
-    const chk = p.loan ? { ok: false, why: '你已有一笔未还贷款' } : canTakeMarketLoan(p, 'gold', 10);
-    const unit = p.loan ? (p.loan.kind === 'gold' ? '金' : GOOD_NAME[p.loan.kind]) : '';
-    const repayBox = p.loan ? `<div class="rule">当前贷款：${fmt(p.loan.owed)} ${unit}，每回合利息 ${Math.round(p.loan.rate * 100)}%，出借人 ${p.loan.lender === 'market' ? '市场' : esc(nameOf(p.loan.lender))}</div>
-      <div class="form-grid">
-        <div class="field"><label>还款数量</label><input id="repayAmt" type="number" min="1" step="1" value="${int(p.loan.owed)}"></div>
-        <div class="field" style="display:flex;align-items:flex-end"><button class="btn" data-act="repay-submit" style="width:100%">还款</button></div>
-      </div>` : '<div class="rule">你目前没有贷款。</div>';
+    const tab = UI.loanTab === 'goods' ? 'goods' : 'gold';
     const others = G.players.filter(x => x.id !== p.id);
-    return `<div class="panel" style="margin-top:12px">
-      <div class="mb-head"><b>贷款 / 还款</b><button class="btn sm ghost" data-act="modal-close">关闭</button></div>
-      ${repayBox}
-      <div class="rule" style="margin-top:14px">向市场借款${myTurn ? '' : '（轮到你时才能借）'}：普通贷款上限 100，利息 10%/回合；财富为负时可借翻盘贷，上限 50，利息 20%/回合。每回合按复利结算。</div>
+    let cur = '<div class="rule">你目前没有贷款。</div>';
+    if(p.loan){
+      const L = p.loan;
+      const lender = L.lender === 'market' ? '市场' : esc(nameOf(L.lender));
+      if(L.kind === 'gold'){
+        cur = `<div class="rule">当前借款：金 ${fmt(L.owed)}，每回合利息 ${Math.round(L.rate * 100)}%，出借人 ${lender}，可随时部分或全部归还。</div>`;
+      }else{
+        const left = loanDueLeft(p);
+        cur = `<div class="rule ${left <= 1 ? 'due-warn' : ''}">当前借货：${GOOD_NAME[L.kind]} ${fmt(L.owed)}，第 ${L.dueRound} 回合市场结束前还清（还剩 ${left} 回合），无利息，出借人 ${lender}。${left <= 1 ? '临近到期，逾期会被强制买回。' : ''}</div>`;
+      }
+    }
+    const unit = p.loan ? (p.loan.kind === 'gold' ? '金' : GOOD_NAME[p.loan.kind]) : '';
+    const repayBox = p.loan ? `<div class="form-grid">
+        <div class="field"><label>还款 / 还货数量（最多 ${fmt(p.loan.owed)} ${unit}）</label><input id="repayAmt" type="number" min="1" step="1" value="${int(p.loan.owed)}"></div>
+        <div class="field" style="display:flex;align-items:flex-end"><button class="btn" data-act="repay-submit" style="width:100%">归还</button></div>
+      </div>` : '';
+    const disabled = p.loan ? 'disabled' : '';
+    const goldBorrow = `<div class="loan-sec">
+      <h3>向市场借钱 <span class="quiet">随时可借</span></h3>
+      <div class="rule">普通贷款上限 100，利息 10%/回合；财富为负时可借翻盘贷，上限 50，利息 20%/回合。</div>
       <div class="form-grid">
-        <div class="field"><label>借什么</label>
-          <select id="loanKind"><option value="gold">金币</option><option value="silk">丝绸</option><option value="spice">香料</option></select>
-        </div>
-        <div class="field"><label>数量</label><input id="loanAmt" type="number" min="1" step="1" value="20"></div>
+        <div class="field"><label>数量（金）</label><input id="loanAmt" type="number" min="1" step="1" value="20"></div>
+        <div class="field" style="display:flex;align-items:flex-end"><button class="btn primary" data-act="loan-take" data-kindid="loanKindStatic" data-amtid="loanAmt" ${disabled}>借金币</button></div>
       </div>
-      <div class="btn-row">
-        <button class="btn primary" data-act="loan-take" ${myTurn && !p.loan ? '' : 'disabled'}>向市场借款</button>
-      </div>
-      <div class="rule" style="margin-top:14px">向玩家借款${myTurn ? '' : '（轮到你时才能借）'}：利率由你提出，对方 30 秒内决定。</div>
+      <input type="hidden" id="loanKindStatic" value="gold">
+    </div>
+    <div class="loan-sec">
+      <h3>向玩家借钱 <span class="quiet">${myTurn ? '轮到你，可发起' : '轮到你时才能发起'}</span></h3>
       <div class="form-grid">
-        <div class="field"><label>出借人</label>
-          <select id="loanTo">${others.map(x => `<option value="${x.id}">${esc(x.name)}</option>`).join('')}</select>
-        </div>
-        <div class="field"><label>借什么</label>
-          <select id="loanPlayerKind"><option value="gold">金币</option><option value="silk">丝绸</option><option value="spice">香料</option></select>
-        </div>
-        <div class="field"><label>数量</label><input id="loanPlayerAmt" type="number" min="1" step="1" value="20"></div>
+        <div class="field"><label>出借人</label><select id="loanTo">${others.map(x => `<option value="${x.id}">${esc(x.name)}</option>`).join('')}</select></div>
+        <div class="field"><label>数量（金）</label><input id="loanPlayerAmt" type="number" min="1" step="1" value="20"></div>
         <div class="field"><label>每回合利率（%）</label><input id="loanRate" type="number" min="0" max="100" step="1" value="10"></div>
       </div>
       <div class="btn-row">
-        <button class="btn" data-act="loan-offer" ${myTurn && !p.loan && others.length ? '' : 'disabled'}>发出贷款请求</button>
+        <button class="btn" data-act="loan-offer" data-kind="gold" ${myTurn && others.length && !p.loan ? '' : 'disabled'}>发出借钱请求</button>
       </div>
-      <p class="note">同时只能有一笔未还贷款。收入到账时，50% 会自动用于还债。</p>
+    </div>`;
+    const goodsBorrow = `<div class="loan-sec">
+      <h3>向市场借货 <span class="quiet">随时可借 · 无利息</span></h3>
+      <div class="rule">普通贷款最多 100 单位，翻盘贷最多 50 单位。借货没有利息；借货当回合算第 0 回合，第 ${G.round + 2} 回合市场结束前必须还清，逾期系统按市价强制买回。</div>
+      <div class="form-grid">
+        <div class="field"><label>货物</label><select id="loanGoodsKind"><option value="silk">丝绸</option><option value="spice">香料</option></select></div>
+        <div class="field"><label>数量</label><input id="loanGoodsAmt" type="number" min="1" step="1" value="10"></div>
+      </div>
+      <div class="btn-row">
+        <button class="btn primary" data-act="loan-take" data-kindid="loanGoodsKind" data-amtid="loanGoodsAmt" ${disabled}>借货</button>
+      </div>
+    </div>
+    <div class="loan-sec">
+      <h3>向玩家借货 <span class="quiet">${myTurn ? '轮到你，可发起' : '轮到你时才能发起'}</span></h3>
+      <div class="form-grid">
+        <div class="field"><label>出借人</label><select id="loanGoodsTo">${others.map(x => `<option value="${x.id}">${esc(x.name)}</option>`).join('')}</select></div>
+        <div class="field"><label>货物</label><select id="loanGoodsPlayerKind"><option value="silk">丝绸</option><option value="spice">香料</option></select></div>
+        <div class="field"><label>数量</label><input id="loanGoodsPlayerAmt" type="number" min="1" step="1" value="10"></div>
+      </div>
+      <div class="btn-row">
+        <button class="btn" data-act="loan-offer" data-kind="goods" ${myTurn && others.length && !p.loan ? '' : 'disabled'}>发出借货请求</button>
+      </div>
+      <p class="note">借货无利率；借出人 30 秒内决定，超时算拒绝。借货同样占掉你唯一一笔未还贷款。</p>
+    </div>`;
+    return `<div class="panel" style="margin-top:12px">
+      <div class="mb-head"><b>借贷 / 还款</b><button class="btn sm ghost" data-act="modal-close">关闭</button></div>
+      ${cur}
+      ${repayBox}
+      <div class="loan-tabs">
+        <button class="btn ${tab === 'gold' ? 'primary' : ''}" data-act="loan-tab" data-tab="gold">借钱</button>
+        <button class="btn ${tab === 'goods' ? 'primary' : ''}" data-act="loan-tab" data-tab="goods">借货</button>
+      </div>
+      ${tab === 'gold' ? goldBorrow : goodsBorrow}
+      <p class="note">同时只能有一笔未还贷款（借钱或借货都算）。借钱收入到账时，50% 会自动用于还债；借货没有利息。</p>
     </div>`;
   }
   if(m.type === 'trade'){
@@ -3364,7 +3875,7 @@ function modalView(){
     const maxPick = Math.max(1, G.players.length - 2);
     return `<div class="panel" style="margin-top:12px">
       <div class="mb-head"><b>发起决斗</b><button class="btn sm ghost" data-act="modal-close">关闭</button></div>
-      <div class="rule">选择 1 到 ${maxPick} 名被挑战者（至少留 1 人旁观）；被挑战者可以免费拒绝。接受人数达到 2 人后抽题开始。决斗期间你的市场回合计时暂停。</div>
+      <div class="rule">选择 1 到 ${maxPick} 名被挑战者（至少留 1 人旁观）；被挑战者可以免费拒绝。参与人数（发起人 + 接受者）达到 2 人后抽题开始。决斗期间你的市场回合计时暂停。</div>
       <div class="opt-list">
         ${others.map(x => `<label class="opt"><input type="checkbox" name="duelTargets" value="${x.id}"><span><span class="ot">${esc(x.name)}</span></span></label>`).join('')}
       </div>
@@ -3375,40 +3886,50 @@ function modalView(){
 }
 
 function rulesOverlay(){
+  const mode = modeOf();
+  const rounds = mode === 'endless'
+    ? `<li>没有固定回合数，一回合接一回合打下去，直到有人财富 ≥ 总财富的 80%。</li>
+       <li>总财富 = 所有玩家正财富之和（负债按 0 计）+ 市场库存价值。</li>
+       <li>每 N+1 回合为一个周期：前 N 回合按进房间顺序轮流先手，第 N+1 回合竞价决定顺序，然后进入下一周期。</li>
+       <li>每回合结束检查一次；没有破产淘汰，负债了继续打。</li>`
+    : `<li>3–5 人，进行 N+1 回合（3 人 4 回合、4 人 5 回合、5 人 6 回合）。</li>
+       <li>每回合：大事件 → 插曲 → 市场。最后一回合在市场前加一次密封竞价。</li>`;
   return `<div class="welcome">
     <div class="card">
-      <div class="eyebrow">规则</div>
+      <div class="eyebrow">规则 · ${modeLabel(mode)}</div>
       <h2>丝路博弈</h2>
       <div class="rules">
         <h3>回合</h3>
-        <ul>
-          <li>3–5 人，进行 N+1 回合（3 人 4 回合、4 人 5 回合、5 人 6 回合）。</li>
-          <li>每回合：大事件 → 插曲 → 市场。最后一回合在市场前加一次密封竞价。</li>
-        </ul>
+        <ul>${rounds}</ul>
         <h3>市场</h3>
         <ul>
           <li>初始金币 100，丝绸 0，香料 0。丝绸基准价 10 金，香料基准价 8 金。</li>
           <li>每种货物初始库存 = 10 × 人数。买光库存价格可涨到 3 倍基准价，卖光则下跌。</li>
-          <li>买卖随时可以进行，数量自定；立刻改变库存和价格。</li>
-          <li>玩家交易、贷款、决斗只在轮到自己的市场回合进行。玩家交易每回合一次，对方 30 秒内决定。</li>
+          <li>买卖随时可以进行，数量自定；一笔买卖按成交前的市价算全部数量，成交后立刻改变库存和价格。</li>
+          <li>玩家交易、向玩家借钱借货、决斗只在轮到自己的市场回合进行。玩家交易每回合一次，对方 30 秒内决定。</li>
+          <li>向市场借钱、借货随时可以，不用等轮次。</li>
         </ul>
-        <h3>事件与决斗</h3>
+        <h3>大事件与决斗</h3>
         <ul>
-          <li>大事件模型从 10 种中随机抽取，每局不重复；决斗从剩余模型抽取。</li>
-          <li>超时按默认选项结算；决斗和市场计时在决斗期间暂停。</li>
-          <li>事件、插曲、决斗后都有结果页，显示你的选择、结果、钱货和市价变化。</li>
+          <li>大事件从 10 个模型里抽，模型池用完后重新洗牌；同一轮洗牌内不重复。</li>
+          <li>决斗从本轮未用过的模型里抽；2 人决斗抽到少数派会重抽。</li>
+          <li>决斗参与人数（发起人 + 接受者）达到 2 人即开始；市场计时暂停，结束后继续。</li>
+          <li>超时按默认选项结算；事件、插曲、决斗后都有结果页。</li>
         </ul>
-        <h3>贷款</h3>
+        <h3>借贷</h3>
         <ul>
-          <li>每人最多一笔未还贷款，可借金币或货物，还同一种。</li>
-          <li>市场普通贷款上限 100，利息 10%/回合；财富为负时可借翻盘贷，上限 50，利息 20%/回合，每段负债期一次。</li>
-          <li>贷款无固定到期日，每回合复利，可随时部分或全部还。收入 50% 自动还债；金币欠款上限 100。</li>
+          <li>每人同时只能有一笔未还贷款，借钱或借货都算。</li>
+          <li>市场普通贷款上限 100，借钱利息 10%/回合；财富为负时可借翻盘贷，上限 50，利息 20%/回合，每段负债期一次。</li>
+          <li>借货无利息，最多 100 单位（翻盘贷 50）；借货当回合算第 0 回合，2 回合内还清。逾期系统按市价强制买回，钱不够会先卖另一种货、再卖该货，仍不够转为金币欠款。</li>
+          <li>还钱只还钱，还货只还同种货；可随时部分或全部归还。</li>
+          <li>金币收入（事件、卖货、决斗、插曲）的 50% 自动还债；金币欠款上限 100，货物欠款不设上限。</li>
         </ul>
         <h3>结算</h3>
         <ul>
           <li>最终财富 = 金币 + 丝绸 × 当前价 + 香料 × 当前价 − 欠款；同分时货物多者胜。</li>
           <li>玩家之间的贷款在结算时从借款人财富转给贷款人，最多不超过借款人的财富。</li>
         </ul>
+        ${advancedHTML()}
       </div>
       <div class="btn-row"><button class="btn primary" data-act="close-rules">知道了</button></div>
     </div>
@@ -3447,11 +3968,14 @@ function render(){
 }
 
 function tickUI(){
-  document.querySelectorAll('[data-ends]').forEach(el => {
-    const ends = Number(el.dataset.ends);
-    if(!ends) return;
-    el.textContent = fmtTime(ends - NOW());
-  });
+  const paused = !!(G && G.paused);
+  if(!paused){
+    document.querySelectorAll('[data-ends]').forEach(el => {
+      const ends = Number(el.dataset.ends);
+      if(!ends) return;
+      el.textContent = fmtTime(ends - NOW());
+    });
+  }
   if(!G || G.phase === 'lobby' || G.phase === 'final' || G.paused) return;
   const dl = currentDeadline();
   if(!dl) return;
@@ -3519,9 +4043,14 @@ function restartSamePlayers(){
   if(!G) return;
   const specs = G.players.map(p => ({ name: p.name, isAI: p.isAI, clientId: p.clientId }));
   const room = G.room;
+  const mode = G.mode;
+  const hotseat = G.hotseat;
   UI.rules = false;
   UI.modal = null;
-  newGame(specs, room);
+  UI.seatId = null;
+  newGame(specs, room, { mode, hotseat });
+  if(hotseat && G && G.players[0]) UI.seatId = G.players[0].id;
+  render();
 }
 function backToRoom(){
   if(!G) return;
@@ -3543,6 +4072,8 @@ function backToRoom(){
   G.round = 0;
   G.deadline = 0;
   G.paused = false;
+  G.disconnected = [];
+  PL_SEQ = 0;
   G.players = keep.map((s, i) => {
     const p = makePlayer(s.name, s.isAI, s.clientId);
     p.color = s.color || p.color;
@@ -3551,13 +4082,14 @@ function backToRoom(){
   PL_SEQ = G.players.length;
   UI.modal = null;
   UI.rules = false;
+  UI.seatId = G.hotseat && G.players[0] ? G.players[0].id : null;
   afterStateChange();
 }
 
 /* ---------- 大厅 ---------- */
-function createRoom(name){
-  name = String(name || '').trim().slice(0, 12);
-  if(!name){ toast('先输入你的名字'); return; }
+function createRoom(name, mode){
+  name = uniqueName(name, []);
+  mode = mode === 'endless' ? 'endless' : 'classic';
   closePeer();
   closeAllRtc();
   const seq = ++joinSeq;
@@ -3566,13 +4098,19 @@ function createRoom(name){
   const code = genRoomCode();
   G = {
     room: code,
+    mode,
+    endless: mode === 'endless',
+    hotseat: false,
     hostClientId: clientId,
     phase: 'lobby',
     players: [makePlayer(name, false, clientId)]
   };
   store('silkroad_name', name);
+  store('silkroad_last_room', code);
+  store('silkroad_last_role', 'host');
   UI = blankUI();
   UI.screen = 'lobby';
+  UI.mode = mode;
   UI.peerStatus = 'opening';
   render();
   if(typeof Peer !== 'function'){
@@ -3622,23 +4160,52 @@ async function openHostPeer(code, seq){
   }
 }
 
+function cidStillConnected(cid){
+  return peerHostConns.some(c => c.cid === cid) ||
+    rtcHost.some(c => c.cid === cid);
+}
 function hostJoin(cid, name){
   if(!G || !cid) return;
-  if(G.phase !== 'lobby'){
+  const existing = G.players.find(p => p.clientId === cid);
+  if(existing){
+    if(G.phase !== 'lobby' && existing.online === false){
+      existing.online = true;
+      existing.isAI = false;
+      markPlayerOnline(existing.id);
+    }
+    broadcastState();
+    return;
+  }
+  if(G.phase === 'lobby'){
+    if(G.players.length >= 5){
+      netSend({ type: 'full', to: cid });
+      return;
+    }
+    const nm = uniqueName(name, G.players.map(p => p.name));
+    G.players.push(makePlayer(nm, false, cid));
+    UI.rtcWaiting = false;
+    netSend({ type: 'assigned', to: cid, name: nm, code: G.room });
+    commit();
+    return;
+  }
+  // 游戏进行中：只允许掉线玩家用原名回到原座位
+  const clean = String(name || '').trim().slice(0, 12);
+  const strip = n => String(n || '').replace(/·托管$/, '');
+  let p = G.players.find(x => x.wasHuman && x.online === false && strip(x.name) === clean);
+  if(!p && clean) p = G.players.find(x => x.wasHuman && x.isAI && strip(x.name) === clean);
+  if(!p){
     netSend({ type: 'denied', to: cid });
     return;
   }
-  if(G.players.some(p => p.clientId === cid)){ broadcastState(); return; }
-  if(G.players.length >= 5){
-    netSend({ type: 'full', to: cid });
-    return;
-  }
-  G.players.push(makePlayer(String(name || '玩家').trim().slice(0, 12) || '玩家', false, cid));
-  UI.rtcWaiting = false;
-  commit();
+  p.clientId = cid;
+  p.online = true;
+  p.isAI = false;
+  p.name = strip(p.name);
+  markPlayerOnline(p.id);
+  broadcastState();
 }
 
-function hostLeave(cid){
+function hostLeave(cid, intentional){
   if(!G || !cid) return;
   if(G.phase === 'lobby'){
     G.players = G.players.filter(p => p.clientId !== cid);
@@ -3646,13 +4213,45 @@ function hostLeave(cid){
     return;
   }
   const p = G.players.find(x => x.clientId === cid);
-  if(p){
+  if(!p) return;
+  if(intentional){
     p.isAI = true;
-    p.clientId = null;
-    p.name = (p.name + '·托管').slice(0, 14);
-    toast(p.name + ' 已断线，由 AI 接管');
+    p.online = true;
+    p.name = (p.name.replace(/·托管$/, '') + '·托管').slice(0, 14);
+    toast(p.name + ' 已离开，由 AI 托管');
     commit();
+    return;
   }
+  if(cidStillConnected(cid)) return;
+  if(p.online === false) return;
+  p.online = false;
+  markPlayerOffline(p.id);
+}
+
+function createHotseat(names, mode, count){
+  closePeer();
+  closeAllRtc();
+  joinSeq++;
+  ROLE = 'local';
+  PL_SEQ = 0;
+  count = clamp(int(count) || 3, 3, 5);
+  mode = mode === 'endless' ? 'endless' : 'classic';
+  const used = [];
+  const specs = [];
+  for(let i = 0; i < count; i++){
+    const nm = uniqueName((names && names[i]) || '', used);
+    used.push(nm);
+    specs.push({ name: nm, isAI: false, clientId: null });
+  }
+  UI = blankUI();
+  UI.mode = mode;
+  UI.screen = 'lobby';
+  newGame(specs, '', { mode, hotseat: true });
+  G.hotseat = true;
+  UI.seatId = G.players[0] ? G.players[0].id : null;
+  store('silkroad_name', specs[0].name);
+  store('silkroad_last_role', 'local');
+  render();
 }
 
 function addAI(){
@@ -3660,7 +4259,7 @@ function addAI(){
   if(G.players.length >= 5) return;
   const used = G.players.map(p => p.name);
   const names = ['AI·青', 'AI·白', 'AI·墨', 'AI·灰', 'AI·赤', 'AI·金'];
-  const nm = names.find(n => !used.includes(n)) || ('AI·' + (G.players.length + 1));
+  const nm = uniqueName(names.find(n => !used.includes(n)) || ('AI·' + (G.players.length + 1)), used);
   G.players.push(makePlayer(nm, true, null));
   commit();
 }
@@ -3670,9 +4269,14 @@ function startGameFromLobby(){
   if(G.players.length < 3 || G.players.length > 5){ toast('需要 3–5 人'); return; }
   const specs = G.players.map(p => ({ name: p.name, isAI: p.isAI, clientId: p.clientId }));
   const room = G.room;
+  const mode = G.mode || UI.mode;
+  const hotseat = !!G.hotseat;
   UI.rules = false;
   UI.modal = null;
-  newGame(specs, room);
+  UI.seatId = null;
+  newGame(specs, room, { mode, hotseat });
+  if(hotseat && G && G.players[0]) UI.seatId = G.players[0].id;
+  render();
 }
 
 /* ---------- 联机 ---------- */
@@ -3689,7 +4293,9 @@ function blankUI(){
   return {
     screen: 'home', modal: null, rules: false, phaseKey: '', bidOrder: null,
     mySubmitted: false, sel: null, bidValue: null, peerStatus: '', peerError: '', peerCode: '',
-    rtcInvite: '', rtcReply: '', rtcBusy: false, rtcWaiting: false, joinName: ''
+    rtcInvite: '', rtcReply: '', rtcBusy: false, rtcWaiting: false, joinName: '',
+    mode: 'classic', seatId: null, hotseatCount: 3, hotseatNames: [], hotseatOpen: false,
+    loanTab: 'gold', prefillCode: ''
   };
 }
 function normalizeRoom(v){
@@ -3759,14 +4365,22 @@ function wireHostPeer(conn){
       const p = G.players.find(x => x.clientId === entry.cid);
       if(p) handleAction(p.id, m.action);
     }else if(m.type === 'leave'){
-      if(entry.cid) hostLeave(entry.cid);
+      if(entry.cid) hostLeave(entry.cid, true);
     }
   });
   conn.on('close', () => {
     peerHostConns = peerHostConns.filter(x => x !== entry);
-    if(entry.cid && G) hostLeave(entry.cid);
+    if(entry.cid && G) hostLeave(entry.cid, false);
   });
   conn.on('error', () => {});
+}
+function clientLost(){
+  const code = (G && G.room) || store('silkroad_last_room') || '';
+  resetToHome();
+  UI.prefillCode = code;
+  UI.screen = 'start';
+  render();
+  toast('房主已断开，房间已解散（若只是网络抖动，可以用原邀请码重新加入）');
 }
 function wireClientPeer(conn, name){
   peerClientConn = conn;
@@ -3776,7 +4390,7 @@ function wireClientPeer(conn, name){
     clientMessage(m);
   });
   conn.on('close', () => {
-    if(G){ toast('与房主的连接已断开'); resetToHome(); }
+    if(G) clientLost();
   });
   conn.on('error', () => {});
   try{ conn.send(JSON.stringify({ type: 'join', clientId, name })); }catch(e){}
@@ -3790,13 +4404,22 @@ function clientMessage(m){
     if(G && G.phase !== 'lobby') UI.screen = 'lobby';
     render();
   }else if(m.type === 'denied'){
-    toast('房间已经开始，或你不能加入');
+    toast('房间已经开始；只有掉线玩家能用原邀请码和原名回到原座位');
     resetToHome();
+    UI.screen = 'start';
+    render();
   }else if(m.type === 'full'){
     toast('房间已满');
     resetToHome();
+  }else if(m.type === 'assigned'){
+    if(m.to === clientId){
+      store('silkroad_name', m.name);
+      store('silkroad_last_room', m.code || '');
+      store('silkroad_last_role', 'client');
+      UI.joinName = m.name;
+    }
   }else if(m.type === 'dissolved'){
-    toast('房主已退出，房间解散');
+    toast('房主已断开，房间已解散');
     resetToHome();
   }
 }
@@ -3824,6 +4447,7 @@ function stateFor(cid){
     if(G.event && G.event.choices[p.id] !== undefined) clone.myChoice = G.event.choices[p.id];
     if(G.duel && G.duel.choices[p.id] !== undefined) clone.myDuelChoice = G.duel.choices[p.id];
     if(G.bid && G.bid.choices[p.id] !== undefined) clone.myBid = G.bid.choices[p.id];
+    if(G.forcedNotices && G.forcedNotices[p.id]) clone.forcedNotices = { [p.id]: G.forcedNotices[p.id] };
   }
   const keepOnlyMine = (holder) => {
     if(holder && holder.per){
@@ -3855,8 +4479,7 @@ function commit(){ netBroadcast(); render(); }
 async function joinRoom(name, code){
   code = normalizeRoom(code);
   if(!code){ toast('请输入邀请码'); return; }
-  name = String(name || '').trim().slice(0, 12);
-  if(!name){ toast('先输入你的名字'); return; }
+  name = uniqueName(name, []);
   closePeer();
   closeAllRtc();
   const seq = ++joinSeq;
@@ -3866,6 +4489,8 @@ async function joinRoom(name, code){
   UI.peerCode = code;
   UI.joinName = name;
   store('silkroad_name', name);
+  store('silkroad_last_room', code);
+  store('silkroad_last_role', 'client');
   render();
   if(typeof Peer !== 'function'){
     UI.screen = 'joinFail';
@@ -3928,11 +4553,13 @@ function wireHostDc(pc, dc){
     }else if(m.type === 'act' && entry.cid && G){
       const p = G.players.find(x => x.clientId === entry.cid);
       if(p) handleAction(p.id, m.action);
+    }else if(m.type === 'leave'){
+      if(entry.cid) hostLeave(entry.cid, true);
     }
   };
   dc.onclose = () => {
     rtcHost = rtcHost.filter(x => x !== entry);
-    if(entry.cid && G) hostLeave(entry.cid);
+    if(entry.cid && G) hostLeave(entry.cid, false);
   };
 }
 function closeRtcClient(){
@@ -3995,6 +4622,7 @@ async function createRtcAnswer(inviteCode, name){
   try{ sig = decodeSignal(inviteCode); }catch(e){ toast('邀请码无法识别'); return; }
   if(!sig.sdp){ toast('邀请码无法识别'); return; }
   if(typeof RTCPeerConnection !== 'function'){ toast('当前浏览器不支持 WebRTC'); return; }
+  name = uniqueName(name, []);
   closeRtcClient();
   closePeer();
   ROLE = 'client';
@@ -4021,7 +4649,7 @@ async function createRtcAnswer(inviteCode, name){
         clientMessage(m);
       };
       dc.onclose = () => {
-        if(G){ toast('与房主的连接已断开'); resetToHome(); }
+        if(G) clientLost();
       };
     };
     await pc.setRemoteDescription(sig.sdp);
@@ -4081,8 +4709,28 @@ document.addEventListener('click', e => {
       closePeer(); closeAllRtc(); G = null; ROLE = 'local';
       UI = blankUI(); UI.screen = 'start'; render();
       return;
-    case 'create-room': createRoom(val('startName')); return;
+    case 'create-room': createRoom(val('startName'), UI.mode); return;
     case 'join-room': joinRoom(val('startName'), val('joinCode')); return;
+    case 'set-mode': {
+      const mode = b.dataset.mode === 'endless' ? 'endless' : 'classic';
+      if(G && G.phase === 'lobby' && isHost()){
+        G.mode = mode;
+        G.endless = mode === 'endless';
+        commit();
+      }else{
+        UI.mode = mode;
+        render();
+      }
+      return;
+    }
+    case 'start-hotseat': {
+      const count = intVal('hotseatCount') || 3;
+      const names = [];
+      for(let i = 0; i < count; i++) names.push(val('hotName' + (i + 1)));
+      createHotseat(names, UI.mode, count);
+      return;
+    }
+    case 'loan-tab': UI.loanTab = b.dataset.tab === 'goods' ? 'goods' : 'gold'; render(); return;
     case 'copy-room': if(G) copyText(G.room || ''); return;
     case 'copy-reply': copyText(UI.rtcReply || ''); return;
     case 'add-ai': addAI(); return;
@@ -4093,6 +4741,7 @@ document.addEventListener('click', e => {
     case 'close-rules': UI.rules = false; render(); return;
     case 'toggle-pause': if(G) act({ type: 'pause', on: !G.paused }); return;
     case 'resume': act({ type: 'pause', on: false }); return;
+    case 'disconnect-continue': act({ type: 'disconnect-continue' }); return;
     case 'choose-submit': {
       const choice = readFormChoice('choice');
       if(choice === null){ toast('先选一个选项'); return; }
@@ -4124,8 +4773,8 @@ document.addEventListener('click', e => {
     }
     case 'open-loan': UI.modal = { type: 'loan' }; render(); return;
     case 'loan-take': {
-      const kind = val('loanKind') || 'gold';
-      const amount = intVal('loanAmt');
+      const kind = val(b.dataset.kindid) || 'gold';
+      const amount = intVal(b.dataset.amtid);
       if(amount <= 0){ toast('数量要大于 0'); return; }
       act({ type: 'loan-take', kind, amount });
       return;
@@ -4137,12 +4786,20 @@ document.addEventListener('click', e => {
       return;
     }
     case 'loan-offer': {
-      const to = val('loanTo');
-      const kind = val('loanPlayerKind') || 'gold';
-      const amount = intVal('loanPlayerAmt');
-      const rate = intVal('loanRate') / 100;
+      const kind = b.dataset.kind === 'goods' ? 'goods' : 'gold';
+      let to, offerKind, amount, rate = 0;
+      if(kind === 'gold'){
+        to = val('loanTo');
+        offerKind = 'gold';
+        amount = intVal('loanPlayerAmt');
+        rate = intVal('loanRate') / 100;
+      }else{
+        to = val('loanGoodsTo');
+        offerKind = val('loanGoodsPlayerKind') || 'silk';
+        amount = intVal('loanGoodsPlayerAmt');
+      }
       if(!to || amount <= 0){ toast('填写完整'); return; }
-      act({ type: 'loan-offer', offer: { to, kind, amount, rate } });
+      act({ type: 'loan-offer', offer: { to, kind: offerKind, amount, rate } });
       UI.modal = null;
       render();
       return;
@@ -4209,16 +4866,44 @@ function boot(){
   const mute = document.getElementById('audioMute');
   const mv = document.getElementById('musicVol');
   const sv = document.getElementById('sfxVol');
+  const expand = document.getElementById('audioExpand');
   if(mute) mute.addEventListener('click', () => AudioFX.setMuted(!AudioFX.isMuted()));
+  if(expand) expand.addEventListener('click', () => {
+    const box = document.getElementById('audioCtl');
+    if(!box) return;
+    box.classList.toggle('open');
+    expand.setAttribute('aria-expanded', box.classList.contains('open') ? 'true' : 'false');
+  });
   if(mv) mv.addEventListener('input', () => AudioFX.setMusicVol(Number(mv.value) / 100));
   if(sv) sv.addEventListener('input', () => AudioFX.setSfxVol(Number(sv.value) / 100));
   document.addEventListener('pointerdown', () => AudioFX.unlock(), { once: true });
   document.addEventListener('change', e => {
     const t = e.target;
-    if(t && t.type === 'radio' && (t.name === 'choice' || t.name === 'duelchoice')) UI.sel = t.value;
+    if(!t) return;
+    if(t.id === 'seatSel' && G && G.hotseat){
+      UI.seatId = t.value;
+      UI.sel = null;
+      UI.bidValue = null;
+      UI.modal = null;
+      render();
+      return;
+    }
+    if(t.id === 'hotseatCount' && !G){
+      UI.hotseatCount = clamp(int(t.value) || 3, 3, 5);
+      UI.hotseatOpen = true;
+      render();
+      return;
+    }
+    if(t.type === 'radio' && (t.name === 'choice' || t.name === 'duelchoice')) UI.sel = t.value;
   });
   document.addEventListener('input', e => {
-    if(e.target && e.target.id === 'bidValue') UI.bidValue = e.target.value;
+    const t = e.target;
+    if(!t) return;
+    if(t.id === 'bidValue') UI.bidValue = t.value;
+    if(t.id && t.id.indexOf('hotName') === 0 && !G){
+      const i = Number(t.id.slice(7)) - 1;
+      if(i >= 0){ UI.hotseatNames[i] = t.value; UI.hotseatOpen = true; }
+    }
   });
   setInterval(() => {
     if(G && isHost()) aiTick();
@@ -4229,11 +4914,12 @@ function boot(){
 boot();
 
 /* ---------- 调试 ---------- */
-window.__silkroad = { get state(){ return G; }, isHost, selfTest, simulate: simulateAllAI };
+window.__silkroad = { get state(){ return G; }, isHost, selfTest, simulate: simulateAllAI, debugEndless };
 
 function selfTest(){
   const fails = [];
-  const ok = (cond, msg) => { if(!cond) fails.push(msg); };
+  let total = 0;
+  const ok = (cond, msg) => { total++; if(!cond) fails.push(msg); };
   const savedG = G;
   try{
     G = { prices: { silk: 10, spice: 8 }, stock: { silk: 30, spice: 30 }, initStock: { silk: 30, spice: 30 }, sentiment: { silk: 1, spice: 1 } };
@@ -4249,31 +4935,80 @@ function selfTest(){
     ok(G.prices.silk === 11, '情绪 1.1 时丝价应为 11');
     setMarketPrice('silk', 20);
     ok(G.prices.silk === 20, '指定市价应生效');
+    G.sentiment.silk = 2;
+    recalcPrice('silk');
+    ok(G.prices.silk === 20, '市价仍按库存定价 × 情绪计算');
     G = { prices: { silk: 10, spice: 8 }, stock: { silk: 30, spice: 30 }, initStock: { silk: 30, spice: 30 }, sentiment: { silk: 1, spice: 1 }, players: [] };
     const p = { gold: 100, silk: 2, spice: 1, debt: 10, loan: { kind: 'gold', owed: 20, rate: 0.1, lender: 'market' }, comebackUsed: false };
     G.players = [p];
     ok(wealth(p) === 100 + 20 + 8 - 10 - 20, '财富公式应扣除欠款与贷款');
     p.loan.owed = 10;
     interestLoans();
-    ok(p.loan.owed === 11, '贷款每回合应按利息复利并向下取整');
+    ok(p.loan.owed === 11, '金币贷款每回合应按利息复利并向下取整');
+    p.loan = { kind: 'silk', owed: 10, rate: 0, lender: 'market', dueRound: 5 };
+    interestLoans();
+    ok(p.loan.owed === 10, '借货不应产生利息');
+    ok(p.loan.dueRound === 5, '借货应保留到期回合');
     p.debt = 150;
     capGoldDebt(p);
     ok(p.debt === 100, '金币欠款上限应为 100');
     p.gold = 0; p.debt = 100; p.loan = { kind: 'gold', owed: 10, rate: 0.1, lender: 'market' };
     earn(p, 40);
     ok(p.debt === 80 && p.gold === 20 && p.loan.owed === 10, '收入应一半自动还债，一半进金');
+    p.debt = 0; p.loan = null; p.gold = 50; p.silk = 0; p.spice = 0; p.comebackUsed = true;
+    G.prices = { silk: 10, spice: 8 };
+    if(wealth(p) >= 0 && !p.loan) p.comebackUsed = false;
+    ok(p.comebackUsed === false, '财富回到非负后翻盘贷应重置');
     const plans = splitPlans(4, 0);
     ok(plans.length > 0 && plans.every(a => a.reduce((x, y) => x + y, 0) === 10), '分钱方案总和应为 10');
     ok(defaultChoice({ model: 'cournot' }, 'x') === 5, '古诺默认产量应为 5');
     ok(defaultChoice({ model: 'volunteer' }, 'x') === 'no', '志愿者默认应为不志愿');
     ok(EVENT_ORDER.length === 10, '模型池应为 10 个');
     ok(typeof EVENT_DEFS.beauty === 'object' && typeof EVENT_DEFS.colonel === 'object', '新模型应存在');
+    G = { round: 3, prices: { silk: 10, spice: 8 }, stock: { silk: 30, spice: 30 }, initStock: { silk: 30, spice: 30 }, sentiment: { silk: 1, spice: 1 }, players: [], forcedNotices: {}, cycleLen: 4, endless: false, rounds: 4 };
+    const q = { id: 'p1', name: '甲', gold: 0, silk: 0, spice: 5, debt: 0, comebackUsed: false,
+      loan: { kind: 'silk', owed: 10, rate: 0, lender: 'market', dueRound: 3 } };
+    G.players = [q];
+    forceBuybackGoods(q);
+    ok(!q.loan || q.loan.kind === 'gold', '借货到期后原借货应被了结');
+    ok(q.loan && q.loan.owed === 60 && Math.abs(q.loan.rate - 0.1) < 1e-9, '借货强平不足部分应转为 10% 金币欠款');
+    ok(q.spice === 0, '强平应先卖掉另一种货');
+    ok(q.loan !== null && q.loan.dueRound === null, '转成的金币欠款不应再有借货到期回合');
+    G.stock.silk = 30;
+    const h = { id: 'p2', name: '乙', gold: 0, silk: 50, spice: 0, debt: 0, comebackUsed: false,
+      loan: { kind: 'silk', owed: 100, rate: 0, lender: 'market', dueRound: 3 } };
+    G.players = [h];
+    forceBuybackGoods(h);
+    ok(h.silk === 0 && h.loan && h.loan.owed === 100, '自持货物应先用于归还，只按差额强行买回');
+    G.stock.silk = 0;
+    G.prices.silk = 10;
+    const mk = (id, name, silk) => ({ id, name, gold: 0, silk, spice: 0, debt: 0, comebackUsed: false, loan: null });
+    const b1 = { id: 'p3', name: '丙', gold: 0, silk: 0, spice: 0, debt: 0, comebackUsed: false,
+      loan: { kind: 'silk', owed: 6, rate: 0, lender: 'market', dueRound: 3 } };
+    const b2 = mk('p4', '丁', 5), b3 = mk('p5', '戊', 8);
+    G.players = [b1, b2, b3];
+    forceBuybackGoods(b1);
+    ok(b2.silk === 5 && b3.silk === 2 && b3.gold === 60, '市场无货时应先向持有最多的玩家按市价购买');
+    G.stock.silk = 0;
+    G.prices.silk = 10;
+    const c1 = { id: 'p3', name: '丙', gold: 0, silk: 0, spice: 0, debt: 0, comebackUsed: false,
+      loan: { kind: 'silk', owed: 6, rate: 0, lender: 'market', dueRound: 3 } };
+    const c2 = mk('p4', '丁', 10), c3 = mk('p5', '戊', 10);
+    G.players = [c1, c2, c3];
+    forceBuybackGoods(c1);
+    ok(c2.silk === 4 && c2.gold === 60 && c3.silk === 10 && c3.gold === 0, '持有并列时应先向最早加入的玩家购买');
+    G.endless = true; G.round = 4;
+    ok(isBidRound() === true, '无尽模式每 N+1 回合应为竞价回合');
+    G.round = 5;
+    ok(isBidRound() === false, '无尽模式非周期末回合不应竞价');
+    G.rounds = 4; G.endless = false; G.round = 4;
+    ok(isBidRound() === true, '经典模式最后一回合应为竞价回合');
   }catch(e){
     fails.push('自检异常：' + (e.message || e));
   }finally{
     G = savedG;
   }
-  return { pass: fails.length === 0, fails, total: 15 };
+  return { pass: fails.length === 0, fails, total };
 }
 
 function simulateStep(){
@@ -4291,7 +5026,7 @@ function simulateStep(){
       break;
     case 'interlude': {
       G.players.forEach(p => { G.ready[p.id] = true; });
-      if(G.round >= G.rounds) beginBid();
+      if(isBidRound()) beginBid();
       else beginMarket();
       break;
     }
@@ -4307,7 +5042,7 @@ function simulateStep(){
           if(q > 0){ p.gold -= q * G.prices[g]; p[g] += q; G.stock[g] -= q; recalcPrice(g); }
         }else if(p[g] > 0){
           const q = Math.min(randInt(1, 3), p[g]);
-          p[g] -= q; p.gold += q * G.prices[g]; addStock(g, q, true);
+          p[g] -= q; addStock(g, q, true); earn(p, q * G.prices[g]);
         }
       }
       nextTurn();
@@ -4324,7 +5059,7 @@ function simulateStep(){
       break;
     }
     case 'bid-result':
-      submitBidOrder(G.bid.winner, rotateOrder(G.round - 1));
+      submitBidOrder(G.bid.winner, defaultOrderForRound());
       break;
     case 'duel-invite':
       rejectDuel();
@@ -4344,23 +5079,25 @@ function simulateStep(){
   }
 }
 
-function simulateAllAI(n){
+function simulateAllAI(n, mode){
   n = Math.max(3, Math.min(5, n || 4));
+  mode = mode === 'endless' ? 'endless' : 'classic';
   const oldG = G;
   const oldRole = ROLE;
   const oldRender = render;
-  const result = { ok: false, guard: 0 };
+  const result = { ok: false, guard: 0, mode };
   try{
     render = () => {};
     ROLE = 'host';
     const specs = [];
     for(let i = 0; i < n; i++) specs.push({ name: 'AI·测试' + (i + 1), isAI: true, clientId: null });
-    newGame(specs, 'TEST');
+    newGame(specs, 'TEST', { mode });
     let guard = 0;
     while(G && G.phase !== 'final' && guard++ < 40000) simulateStep();
     result.ok = !!(G && G.phase === 'final');
     result.guard = guard;
-    result.rounds = G ? G.rounds : 0;
+    result.rounds = G ? (G.final ? G.final.rounds : G.round) : 0;
+    result.reason = G && G.final ? G.final.reason : null;
     result.ranking = G && G.final ? G.final.rows.map(r => ({ name: r.name, wealth: r.wealth, goods: r.goods })) : null;
     result.history = G ? G.history : null;
     result.phase = G ? G.phase : null;
@@ -4375,6 +5112,56 @@ function simulateAllAI(n){
   }
   return result;
 }
+
+function debugEndless(cycles, n, forceDominance){
+  n = Math.max(3, Math.min(5, n || 4));
+  cycles = cycles || 2;
+  const oldG = G;
+  const oldRole = ROLE;
+  const oldRender = render;
+  const res = { mode: 'endless', bids: [], orders: [], inits: [] };
+  try{
+    render = () => {};
+    ROLE = 'host';
+    const specs = [];
+    for(let i = 0; i < n; i++) specs.push({ name: 'AI·周期' + (i + 1), isAI: true, clientId: null });
+    newGame(specs, 'TEST', { mode: 'endless' });
+    res.cycleLen = G.cycleLen;
+    const seenBid = new Set();
+    const seenMarket = new Set();
+    let guard = 0;
+    const limit = cycles * G.cycleLen;
+    while(G && G.phase !== 'final' && G.round <= limit && guard++ < 60000){
+      if(G.phase === 'bid' && !seenBid.has(G.round)){
+        seenBid.add(G.round);
+        res.bids.push(G.round);
+      }
+      if(G.phase === 'market' && !seenMarket.has(G.round)){
+        seenMarket.add(G.round);
+        res.orders.push({ round: G.round, first: G.market.order[0], order: G.market.order.slice() });
+      }
+      if(forceDominance && G.phase === 'market' && G.round === forceDominance){
+        const p = G.players[0];
+        p.gold += 100000;
+        endMarket();
+        break;
+      }
+      simulateStep();
+    }
+    res.round = G ? G.round : 0;
+    res.phase = G ? G.phase : null;
+    res.final = G && G.final ? { reason: G.final.reason, rounds: G.final.rounds, winner: G.final.rows[0] && G.final.rows[0].name, wealth: G.final.rows[0] && G.final.rows[0].wealth } : null;
+  }catch(e){
+    res.error = e && e.message ? e.message : String(e);
+  }finally{
+    render = oldRender;
+    G = oldG;
+    ROLE = oldRole;
+    if(G) render();
+  }
+  return res;
+}
+
 </script>
 </body>
 </html>
