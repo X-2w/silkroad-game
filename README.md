@@ -2,6 +2,9 @@
 
 按设计文档实现的单文件网页游戏原型。纯 HTML/CSS/JS，无 WebGL、无游戏引擎、无外部依赖。
 
+- 在线试玩：<https://x-2w.github.io/darkpool-game/>
+- 源码仓库：<https://github.com/X-2w/darkpool-game>
+
 ## 直接开始
 
 双击 `index.html`，浏览器打开后点「快速开始（你 + 3 AI）」即可。
@@ -24,12 +27,12 @@
 - 双击打开 `file://` 时，部分浏览器会限制跨窗口通信。如果建房失败，请用本地服务器或 GitHub Pages 打开，或改玩单机热座。
 - 房主窗口需要保持打开并尽量在前台；房主关闭后游戏会停住。
 
-## 传 GitHub Pages
+## 在线地址与重新部署
 
-1. 新建一个 GitHub 仓库（例如 `darkpool-game`），把本目录的 `index.html` 推到 `main`。
-2. 仓库 Settings → Pages → Build and deployment → Source 选「Deploy from a branch」。
-3. Branch 选 `main`、目录选 `/ (root)`，保存。
-4. 等一两分钟，打开 `https://<用户名>.github.io/<仓库名>/`。多窗口联机在同一浏览器里可直接用。
+- 仓库：<https://github.com/X-2w/darkpool-game>
+- 在线试玩：<https://x-2w.github.io/darkpool-game/>
+
+仓库已启用 GitHub Pages（`main` 分支根目录）。以后向 `main` 推送，Pages 会自动重新构建。多窗口联机在同一浏览器里可直接用。
 
 ## 规则实现对照
 
