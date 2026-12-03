@@ -2581,7 +2581,7 @@ function exitRoom(){
 
 async function createRoom(name){
   name = (name || '').trim().slice(0, 12) || '房主';
-  joinSeq++;
+  const seq = ++joinSeq;
   closePeer();
   closeAllRtc();
   ROLE = 'host';
@@ -2608,6 +2608,7 @@ async function createRoom(name){
   for(let attempt = 0; attempt < 3; attempt++){
     try{
       const p = await hostPeerCreate(G.room);
+      if(seq !== joinSeq || !G){ try{ p.destroy(); }catch(e){} return; }
       peer = p;
       p.on('connection', conn => wireHostPeer(conn));
       p.on('error', err => {
@@ -2626,7 +2627,8 @@ async function createRoom(name){
       toast('房间已开好，邀请码 ' + G.room);
       return;
     }catch(err){
-      if(err && err.type === 'unavailable-id' && attempt < 2 && G){
+      if(seq !== joinSeq || !G) return;
+      if(err && err.type === 'unavailable-id' && attempt < 2){
         G.room = genRoomCode();
         UI.peerCode = G.room;
         render();
