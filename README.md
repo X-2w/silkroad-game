@@ -1,6 +1,6 @@
-# 月之底 · 网页原型
+# 暗盘 · 网页原型
 
-按《月之底测试》规则文档实现的单文件网页游戏原型。纯 HTML/CSS/JS，无 WebGL、无游戏引擎、无外部依赖。
+按设计文档实现的单文件网页游戏原型。纯 HTML/CSS/JS，无 WebGL、无游戏引擎、无外部依赖。
 
 ## 直接开始
 
@@ -26,7 +26,7 @@
 
 ## 传 GitHub Pages
 
-1. 新建一个 GitHub 仓库（例如 `moon-bottom`），把本目录的 `index.html` 推到 `main`。
+1. 新建一个 GitHub 仓库（例如 `darkpool-game`），把本目录的 `index.html` 推到 `main`。
 2. 仓库 Settings → Pages → Build and deployment → Source 选「Deploy from a branch」。
 3. Branch 选 `main`、目录选 `/ (root)`，保存。
 4. 等一两分钟，打开 `https://<用户名>.github.io/<仓库名>/`。多窗口联机在同一浏览器里可直接用。
@@ -59,10 +59,10 @@
 浏览器控制台可用：
 
 ```js
-__moon.selfTest()      // 25 条规则断言
-__moon.simulate(4)     // 4 个 AI 快进一整局，返回最终排名
-__moon.quick()         // 直接开一局 1 真人 + 3 AI
-__moon.state           // 当前游戏状态
+__darkpool.selfTest()      // 25 条规则断言
+__darkpool.simulate(4)     // 4 个 AI 快进一整局，返回最终排名
+__darkpool.quick()         // 直接开一局 1 真人 + 3 AI
+__darkpool.state           // 当前游戏状态
 ```
 
 ## 文件
