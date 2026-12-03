@@ -242,7 +242,7 @@
   /* ---------- 首次开场 ---------- */
   .welcome{position:fixed;inset:0;z-index:200;background:rgba(5,8,12,.8);display:grid;place-items:center;padding:18px}
   .welcome[hidden]{display:none}
-  .welcome .card{max-width:720px;background:var(--panel);border:1px solid #334052;border-radius:18px;padding:24px;box-shadow:0 20px 60px rgba(0,0,0,.55)}
+  .welcome .card{max-width:720px;max-height:calc(100vh - 36px);overflow:auto;background:var(--panel);border:1px solid #334052;border-radius:18px;padding:24px;box-shadow:0 20px 60px rgba(0,0,0,.55)}
   .welcome h2{font-size:26px;margin:6px 0 10px}
   .welcome p{font-size:15px;line-height:1.85;color:#d8d3c7}
   .welcome .btn-row{margin-top:18px}
@@ -345,6 +345,8 @@
   .rules ul,.rules ol{padding-left:20px;margin:4px 0}
   .rules li{margin:4px 0}
   .rules .k{color:var(--gold-soft);font-weight:700}
+  .bet-box{margin-top:12px;padding:12px;border:1px solid #334052;border-radius:12px;background:rgba(255,255,255,.02)}
+  .bet-box .btn-row{margin-top:8px;flex-wrap:wrap}
 
   /* ===== 模式选择 / 同屏座位 ===== */
   .mode-tabs{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 10px}
@@ -2045,6 +2047,7 @@ function startDuel(pid, targetIds){
     deadline: NOW() + DUEL_SECONDS * 1000,
     choices: {},
     submitted: {},
+    bets: {},
     proposal: null,
     proposer: null,
     result: null,
@@ -2124,6 +2127,21 @@ function submitDuelChoice(pid, choice){
   }
 }
 
+function placeDuelBet(pid, target){
+  if(!G || G.phase !== 'duel-choice' || !G.duel) return;
+  const d = G.duel;
+  if(!d.participants || d.participants.length < 2) return;
+  if(d.participants.includes(pid)) return;
+  if(!d.participants.includes(target)) return;
+  const p = P(pid);
+  if(!p || p.gold < 5) return;
+  if(!d.bets) d.bets = {};
+  if(d.bets[pid]) return;
+  d.bets[pid] = target;
+  p.gold -= 5;
+  afterStateChange();
+}
+
 function resolveDuel(){
   const d = G.duel;
   if(!d) return;
@@ -2153,7 +2171,8 @@ function resolveDuel(){
     const loanVal = s.loan ? (s.loan.kind === 'gold' ? s.loan.owed : s.loan.owed * (prices[s.loan.kind] || 0)) : 0;
     return s.gold + s.silk * prices.silk + s.spice * prices.spice - s.debt - loanVal;
   };
-  let best = null;
+  let bestVal = -Infinity;
+  const bestIds = [];
   d.participants.forEach(id => {
     const p = P(id);
     const now = {
@@ -2163,9 +2182,28 @@ function resolveDuel(){
     const gain = Math.round(valueAt(now, res.after) - valueAt(snap[id], res.after));
     res.per[id] = res.per[id] || { text: '' };
     res.per[id].gain = gain;
-    if(!best || gain > best.value) best = { id, value: gain };
+    if(gain > bestVal){ bestVal = gain; bestIds.length = 0; bestIds.push(id); }
+    else if(gain === bestVal){ bestIds.push(id); }
   });
-  res.gainWinner = best ? { id: best.id, name: nameOf(best.id), value: best.value } : null;
+  res.gainTie = bestIds.length > 1;
+  res.gainTops = bestIds.map(id => ({ id, name: nameOf(id), value: bestVal }));
+  res.gainWinner = bestIds.length === 1 ? { id: bestIds[0], name: nameOf(bestIds[0]), value: bestVal } : null;
+  res.betResults = {};
+  const bets = d.bets || {};
+  Object.keys(bets).forEach(bid => {
+    const sp = P(bid);
+    if(!sp) return;
+    const target = bets[bid];
+    if(res.gainTie){
+      sp.gold += 5;
+      res.betResults[bid] = { target, outcome: 'tie', payout: 5, text: `决斗平局，你押的 5 金已退回。` };
+    }else if(res.gainWinner && target === res.gainWinner.id){
+      sp.gold += 10;
+      res.betResults[bid] = { target, outcome: 'win', payout: 10, text: `你押的 ${nameOf(target)} 赢了，得到 10 金（净赚 5 金）。` };
+    }else{
+      res.betResults[bid] = { target, outcome: 'lose', payout: 0, text: `你押的 ${nameOf(target)} 没有赢，输掉 5 金。` };
+    }
+  });
   d.result = res;
   d.phase = 'result';
   G.phase = 'duel-result';
@@ -2565,6 +2603,12 @@ function aiTick(){
 
   if(phase === 'duel-choice'){
     const d = G.duel;
+    G.players.forEach(p => {
+      if(!p || !p.isAI || d.participants.includes(p.id)) return;
+      if(!d.bets || d.bets[p.id] || p.gold < 5) return;
+      if(t < aiDue('db:' + p.id, 600, 1800)) return;
+      if(rand() < 0.5) placeDuelBet(p.id, d.participants[Math.floor(rand() * d.participants.length)]);
+    });
     d.participants.forEach(id => {
       const p = P(id);
       if(!p || !p.isAI || d.submitted[id]) return;
@@ -2683,6 +2727,11 @@ function handleAction(pid, a){
     case 'duel-choice': {
       if(G.phase !== 'duel-choice') return;
       submitDuelChoice(pid, a.value);
+      return;
+    }
+    case 'duel-bet': {
+      if(G.phase !== 'duel-choice') return;
+      placeDuelBet(pid, a.target);
       return;
     }
     case 'ready': {
@@ -2830,7 +2879,7 @@ function continueAfterDisconnect(){
   if(!G || !G.disconnected || !G.disconnected.length) return;
   G.disconnected.forEach(pid => {
     const p = P(pid);
-    if(p){ p.isAI = true; p.online = false; }
+    if(p){ p.isAI = false; p.online = false; }
   });
   G.disconnected = [];
   if(G.paused && G.pauseReason === 'disconnect') setPaused(false);
@@ -2863,6 +2912,8 @@ function publicState(){
   }
   if(clone.duel){
     clone.duel.choices = {};
+    if(clone.duel.bets) clone.duel.bets = {};
+    if(clone.duel.result && clone.duel.result.betResults) clone.duel.result.betResults = {};
   }
   if(clone.bid){
     clone.bid.choices = {};
@@ -2931,6 +2982,16 @@ function duelMyChoice(){
   if(ROLE === 'client') return G ? G.myDuelChoice : undefined;
   return G && G.duel ? G.duel.choices[pid] : undefined;
 }
+function myDuelBet(){
+  if(!G) return undefined;
+  if(ROLE === 'client') return G.myDuelBet;
+  return G.duel && G.duel.bets ? G.duel.bets[myId()] : undefined;
+}
+function myDuelBetResult(){
+  if(!G || !G.duel || !G.duel.result) return null;
+  const m = G.duel.result.betResults;
+  return m ? (m[myId()] || null) : null;
+}
 function bidMyValue(){
   const pid = myId();
   if(ROLE === 'client') return G ? G.myBid : undefined;
@@ -2984,6 +3045,31 @@ function modeTabsHTML(){
     ? '没有固定回合数，打到有人占 80% 总财富为止；没有破产淘汰。'
     : 'N+1 回合（3 人 4 回合、4 人 5 回合、5 人 6 回合），每 N+1 回合竞价一次。'}</p>`;
 }
+function howtoBodyHTML(mode){
+  const goal = mode === 'endless'
+    ? '目标：没有固定回合数，打到有人占 80% 总财富为止，没有淘汰。财富 = 金 + 丝绸 × 市价 + 香料 × 市价 − 欠款'
+    : '目标：N+1 回合后，财富最高者获胜。财富 = 金 + 丝绸 × 市价 + 香料 × 市价 − 欠款';
+  const ending = mode === 'endless'
+    ? '有人占 80% 总财富就结束，按财富排名'
+    : '最后按市价把货折成金币，比财富，最高者获胜';
+  return `<ul>
+    <li>${goal}</li>
+    <li>每回合三步：1. 大事件：读故事，选一个选项，点“确定”（选择是秘密的，别人看不到你选了什么）；2. 插曲：抽一张卡，立刻生效；3. 市场：买/卖丝绸和香料，价格跟着库存走（库存少就贵，库存多就便宜），随时可以买卖，不用等轮次</li>
+    <li>市场阶段还能：向玩家借钱/借货、向别人发起决斗、和别人交易（你出 X 换他的 Y）；向市场买/卖/借随时都可以（不用等市场阶段）</li>
+    <li>${ending}</li>
+    <li>例子：第一回合大事件是“信任交易”——每人出 2 丝绸凑路费，凑的越多，每人分的越多。你给不给？给，别人不给，你就亏了；不给，别人都给，你也分不到。你只能猜别人会怎么做</li>
+  </ul>`;
+}
+function howtoOverlay(){
+  return `<div class="welcome">
+    <div class="card">
+      <div class="eyebrow">怎么玩 · ${modeLabel(modeOf())}</div>
+      <h2>怎么玩</h2>
+      <div class="rules">${howtoBodyHTML(modeOf())}</div>
+      <div class="btn-row"><button class="btn primary" data-act="close-howto">知道了</button></div>
+    </div>
+  </div>`;
+}
 function rulesBriefHTML(mode){
   const rounds = mode === 'endless'
     ? '<li>没有固定回合数；每 N+1 回合为一个周期，前 N 回合轮流先手，第 N+1 回合竞价决定顺序。</li><li>每回合结束检查一次：有人财富 ≥ 总财富的 80% 就结束。</li>'
@@ -3033,6 +3119,12 @@ function startView(){
     </div>
     <div class="story"><span class="scene">开篇</span>${openingText(mode)}</div>
     <div class="panel" style="margin-top:12px">
+      <div class="rules">
+        <h3>怎么玩</h3>
+        ${howtoBodyHTML(mode)}
+      </div>
+    </div>
+    <div class="panel" style="margin-top:12px">
       <div class="field">
         <label>你的名字（留空会随机分配）</label>
         <input id="startName" maxlength="12" placeholder="例如：阿卜杜，留空则随机" value="${esc(name)}">
@@ -3054,10 +3146,6 @@ function startView(){
       </div>
       ${hotseatHTML()}
       ${manualJoinHTML()}
-      <div class="rules" style="margin-top:16px">
-        <h3>玩法速览 · ${modeLabel(mode)}</h3>
-        ${rulesBriefHTML(mode)}
-      </div>
       ${advancedHTML()}
     </div>
   </div>`;
@@ -3279,8 +3367,8 @@ function gameView(){
       body = `<div class="panel paused-card">
         <h2>玩家掉线，游戏暂停</h2>
         <p class="muted">${disconnectedNames()} 已断开连接，所有人的倒计时和 AI 都停住了。</p>
-        <p class="note">等 ta 用同一个邀请码、同一个名字重新进入，游戏会从暂停处继续；房主也可以点下面的按钮让 AI 托管。</p>
-        ${canContinue ? `<button class="btn primary" data-act="disconnect-continue">继续（AI 托管掉线玩家）</button>` : '<p class="note">等待房主决定…</p>'}
+        <p class="note">等 ta 用同一个邀请码、同一个名字重新进入，游戏会从暂停处继续；房主也可以点「继续」跳过等待，掉线玩家的选择按超时默认处理。</p>
+        ${canContinue ? `<button class="btn primary" data-act="disconnect-continue">继续</button>` : '<p class="note">等待房主决定…</p>'}
       </div>`;
     }else{
       body = `<div class="panel paused-card">
@@ -3305,6 +3393,7 @@ function gameView(){
         <div class="top-actions">
           ${G.phase !== 'final' ? `<button class="btn sm ghost" data-act="open-loan">借贷</button>
           <button class="btn sm ghost" data-act="toggle-pause">${G.paused ? '继续' : '暂停'}</button>` : ''}
+          <button class="btn sm ghost" data-act="show-howto">怎么玩</button>
           <button class="btn sm ghost" data-act="show-rules">规则</button>
           <button class="btn sm ghost" data-act="exit-room">退出</button>
         </div>
@@ -3590,7 +3679,19 @@ function duelChoiceView(){
   }else if(participant){
     controls = `<div class="alert ok">已提交，等待其他参战者…</div>`;
   }else{
-    controls = `<div class="alert">你在观战。能看到题目，但看不到参战者的选择。</div>`;
+    const bet = myDuelBet();
+    const spectator = me();
+    const canBet = bet === undefined && spectator && spectator.gold >= 5;
+    const betButtons = d.participants.map(id =>
+      `<button class="btn sm ${bet === id ? 'primary' : ''}" data-act="duel-bet" data-target="${id}" ${canBet ? '' : 'disabled'}>押 5 金 · ${esc(nameOf(id))}</button>`
+    ).join('');
+    controls = `<div class="alert">你在观战。能看到题目，但看不到参战者的选择。</div>
+      <div class="bet-box">
+        <div class="rule">旁观者可以押 5 金押一位决斗者，每人每场最多一次；押注不公开。押中收益最高的决斗者得 10 金，平局全部退回。</div>
+        <div class="btn-row">${betButtons}</div>
+        ${bet !== undefined ? `<div class="alert ok">你已押 ${esc(nameOf(bet))}（5 金），等待结算。</div>` : ''}
+        ${bet === undefined && spectator && spectator.gold < 5 ? '<p class="note">金币不足 5，不能押注。</p>' : ''}
+      </div>`;
   }
   return `<h2>决斗 · ${EVENT_DEFS[d.model].name}</h2>
     <div class="rule">参战者：${d.participants.map(id => esc(nameOf(id))).join('、')}</div>
@@ -3609,9 +3710,13 @@ function duelResultView(){
   const my = r.per[pid];
   const choice = duelMyChoice();
   const gw = r.gainWinner;
+  const betRes = myDuelBetResult();
+  const gainLine = r.gainTie
+    ? `<div class="impact">本场并列最高收益：${r.gainTops.map(t => esc(t.name)).join('、')}（${r.gainTops[0].value >= 0 ? '+' : ''}${fmt(r.gainTops[0].value)} 金）</div>`
+    : gw ? `<div class="impact">本场从决斗中收益最高：${esc(gw.name)}（${gw.value >= 0 ? '+' : ''}${fmt(gw.value)} 金）</div>` : '';
   return `<h2>决斗结果 · ${EVENT_DEFS[d.model].name}</h2>
     <div class="rule">参战者：${d.participants.map(id => esc(nameOf(id))).join('、')}</div>
-    ${gw ? `<div class="impact">本场从决斗中收益最高：${esc(gw.name)}（${gw.value >= 0 ? '+' : ''}${fmt(gw.value)} 金）</div>` : ''}
+    ${gainLine}
     ${resultCard({
       choice: participant && choice !== undefined ? choiceLabel({ ...d, participants: d.participants }, choice) : '',
       outcome: participant && my ? my.text : '',
@@ -3620,7 +3725,8 @@ function duelResultView(){
       after: r.after,
       pid
     })}
-    <p class="note">决斗的选择和金额不公开；这里只显示你自己的结果和市价变化。胜者按决斗本身收益（金 + 货 × 结算市价）判定，不看原有持仓的价格变化。</p>`;
+    ${betRes ? `<div class="alert ${betRes.outcome === 'win' ? 'ok' : betRes.outcome === 'tie' ? '' : 'stale'}">${esc(betRes.text)}</div>` : ''}
+    <p class="note">决斗的选择和金额不公开；这里只显示你自己的结果和市价变化。胜者按决斗本身收益（金 + 货 × 结算市价）判定，不看原有持仓的价格变化；并列最高算平局。旁观者押中胜者得 10 金，押错输 5 金，平局退回。</p>`;
 }
 
 /* ---------- 竞价 ---------- */
@@ -3937,6 +4043,19 @@ function rulesOverlay(){
 }
 
 /* ---------- 渲染入口 ---------- */
+function howtoSeenKey(){
+  return 'silkroad_howto_' + (G && G.startedAt ? G.startedAt : 'x');
+}
+function howtoAutoOpen(){
+  if(!G || G.phase === 'lobby' || G.phase === 'final') return false;
+  if(G.round !== 1) return false;
+  try{ return !sessionStorage.getItem(howtoSeenKey()); }catch(e){ return true; }
+}
+function closeHowto(){
+  UI.howtoOpen = false;
+  try{ if(G && G.phase !== 'lobby') sessionStorage.setItem(howtoSeenKey(), '1'); }catch(e){}
+  render();
+}
 function render(){
   syncAudioCtl();
   const key = phaseKey();
@@ -3964,7 +4083,7 @@ function render(){
     $app.innerHTML = lobbyView() + (UI.rules ? rulesOverlay() : '');
     return;
   }
-  $app.innerHTML = gameView() + (UI.rules ? rulesOverlay() : '');
+  $app.innerHTML = gameView() + (UI.rules ? rulesOverlay() : '') + ((UI.howtoOpen || howtoAutoOpen()) ? howtoOverlay() : '');
 }
 
 function tickUI(){
@@ -4295,7 +4414,7 @@ function blankUI(){
     mySubmitted: false, sel: null, bidValue: null, peerStatus: '', peerError: '', peerCode: '',
     rtcInvite: '', rtcReply: '', rtcBusy: false, rtcWaiting: false, joinName: '',
     mode: 'classic', seatId: null, hotseatCount: 3, hotseatNames: [], hotseatOpen: false,
-    loanTab: 'gold', prefillCode: ''
+    loanTab: 'gold', prefillCode: '', howtoOpen: false
   };
 }
 function normalizeRoom(v){
@@ -4375,12 +4494,10 @@ function wireHostPeer(conn){
   conn.on('error', () => {});
 }
 function clientLost(){
-  const code = (G && G.room) || store('silkroad_last_room') || '';
   resetToHome();
-  UI.prefillCode = code;
   UI.screen = 'start';
   render();
-  toast('房主已断开，房间已解散（若只是网络抖动，可以用原邀请码重新加入）');
+  toast('房主已断开，房间已解散');
 }
 function wireClientPeer(conn, name){
   peerClientConn = conn;
@@ -4448,6 +4565,10 @@ function stateFor(cid){
     if(G.duel && G.duel.choices[p.id] !== undefined) clone.myDuelChoice = G.duel.choices[p.id];
     if(G.bid && G.bid.choices[p.id] !== undefined) clone.myBid = G.bid.choices[p.id];
     if(G.forcedNotices && G.forcedNotices[p.id]) clone.forcedNotices = { [p.id]: G.forcedNotices[p.id] };
+    if(G.duel && G.duel.bets && G.duel.bets[p.id]) clone.myDuelBet = G.duel.bets[p.id];
+    if(G.duel && G.duel.result && G.duel.result.betResults && G.duel.result.betResults[p.id]){
+      clone.duel.result.betResults = { [p.id]: G.duel.result.betResults[p.id] };
+    }
   }
   const keepOnlyMine = (holder) => {
     if(holder && holder.per){
@@ -4737,6 +4858,8 @@ document.addEventListener('click', e => {
     case 'start-game': startGameFromLobby(); return;
     case 'exit-room': exitRoom(); return;
     case 'final-home': exitRoom(true); return;
+    case 'show-howto': UI.howtoOpen = true; render(); return;
+    case 'close-howto': closeHowto(); return;
     case 'show-rules': UI.rules = true; render(); return;
     case 'close-rules': UI.rules = false; render(); return;
     case 'toggle-pause': if(G) act({ type: 'pause', on: !G.paused }); return;
@@ -4755,6 +4878,7 @@ document.addEventListener('click', e => {
       return;
     }
     case 'duel-respond': act({ type: 'duel-respond', accept: b.dataset.accept === '1' }); return;
+    case 'duel-bet': act({ type: 'duel-bet', target: b.dataset.target }); return;
     case 'ready': act({ type: 'ready' }); return;
     case 'end-turn': act({ type: 'end-turn' }); return;
     case 'open-market':
